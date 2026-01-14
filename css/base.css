@@ -1,0 +1,568 @@
+/* BASE.CSS - Reset + Body + Tipografía */
+
+/* Las variables CSS están en tokens.css */
+
+/* --- RESET Y BASE --- */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    -webkit-tap-highlight-color: transparent;
+}
+
+/* Hide number input spinners globally */
+input[type="number"]::-webkit-inner-spin-button,
+input[type="number"]::-webkit-outer-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+}
+
+input[type="number"] {
+    -moz-appearance: textfield;
+    appearance: textfield;
+}
+
+html {
+    height: 100%;
+    width: 100%;
+    overflow: hidden !important;
+    /* Nadie mueve el html */
+    position: fixed;
+    /* Evita rebote elástico en iOS */
+}
+
+body {
+    background-color: hsl(var(--background));
+    color: hsl(var(--foreground));
+    font-family: var(--font-main);
+    font-weight: 400;
+    /* APP NATIVA: Viewport Bloqueado */
+    position: fixed;
+    width: 100%;
+    height: 100%;
+    overflow: hidden !important;
+    /* Eliminar scroll global */
+    padding: 0;
+    /* Eliminar padding del body */
+    margin: 0;
+
+    transition: background-color 0.5s ease, color 0.5s ease;
+    font-variant-numeric: tabular-nums;
+    line-height: 1.6;
+    letter-spacing: 0.03em;
+}
+
+/* ========== FORZAR BACKGROUNDS COMPLETOS POR TEMA ========== */
+/* Evitar que el background gris/claro por defecto sangre en otros modos */
+
+/* Modo Claro */
+body[data-atmosphere="light"],
+html[data-theme="light"] body,
+body.light {
+    background: linear-gradient(135deg, #f8fafc 0%, #f1f5f9 100%) !important;
+    background-color: #f8fafc !important;
+    background-attachment: fixed !important;
+}
+
+/* Modo Oscuro */
+body[data-atmosphere="dark"],
+html[data-theme="dark"] body,
+body.dark {
+    background: linear-gradient(135deg, #0f1419 0%, #1a2332 50%, #16202d 100%) !important;
+    background-color: #0f1419 !important;
+    background-attachment: fixed !important;
+}
+
+/* Casino Royale */
+body[data-atmosphere="casino"],
+body.casino {
+    background: radial-gradient(circle at 50% 0%, #1a1a1a 0%, #050505 100%) !important;
+    background-color: #050505 !important;
+    background-attachment: fixed !important;
+}
+
+/* Taberna */
+body[data-atmosphere="taberna"] {
+    background: linear-gradient(to bottom, #3e2723, #271c19) !important;
+    background-color: #2c1e14 !important;
+    background-attachment: fixed !important;
+}
+
+/* Cyberpunk */
+body[data-atmosphere="cyberpunk"] {
+    background: linear-gradient(135deg, #0f0c29 0%, #302b63 50%, #24243e 100%) !important;
+    background-color: #0f0c29 !important;
+    background-attachment: fixed !important;
+}
+
+
+/* --- FONDO ESTÁTICO (MÁXIMO RENDIMIENTO) --- */
+/* CRÍTICO: Los blobs con blur son extremadamente costosos para GPU */
+/* Se reemplazan por un gradiente estático simple */
+
+#aurora-container {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: var(--z-back);
+    overflow: hidden;
+    background: var(--bg-gradient);
+    /* SIN efectos costosos - solo color de fondo */
+    pointer-events: none;
+}
+
+/* Visible en modo claro para mostrar el degradado de fondo */
+[data-theme="light"] #aurora-container,
+body:not([data-theme]):not([data-atmosphere]) #aurora-container {
+    display: block !important;
+    opacity: 0.6;
+    /* Un poco más suave en modo claro */
+}
+
+/* Aurora DESACTIVADA - usar solo gradiente de fondo */
+[data-theme="dark"] #aurora-container {
+    opacity: 0.2;
+}
+
+/* ========== AURORA-CONTAINER: FORZAR FONDOS POR TEMA ========== */
+/* El aurora-container es el fondo fijo que debe coincidir con el tema */
+
+/* Modo Claro */
+[data-atmosphere="light"] #aurora-container,
+html[data-theme="light"] #aurora-container {
+    background: linear-gradient(135deg, #f8fafc 0%, #f1f5f9 100%) !important;
+    opacity: 0.6 !important;
+}
+
+/* Modo Oscuro */
+[data-atmosphere="dark"] #aurora-container {
+    background: linear-gradient(135deg, #0f1419 0%, #1a2332 50%, #16202d 100%) !important;
+    opacity: 1 !important;
+}
+
+/* Casino */
+[data-atmosphere="casino"] #aurora-container {
+    background: radial-gradient(circle at 50% 0%, #1a1a1a 0%, #050505 100%) !important;
+    opacity: 1 !important;
+}
+
+/* Taberna */
+[data-atmosphere="taberna"] #aurora-container {
+    background: linear-gradient(to bottom, #3e2723, #271c19) !important;
+    opacity: 1 !important;
+}
+
+/* Cyberpunk */
+[data-atmosphere="cyberpunk"] #aurora-container {
+    background: linear-gradient(135deg, #0f0c29 0%, #302b63 50%, #24243e 100%) !important;
+    opacity: 1 !important;
+}
+
+/* BLOBS COMPLETAMENTE DESACTIVADOS - Causa #1 de problemas de rendimiento */
+.blob {
+    display: none !important;
+    /* Los blobs con filter:blur() causan re-composición constante de GPU */
+    /* Eliminados completamente para máximo rendimiento */
+}
+
+.blob-1,
+.blob-2,
+.blob-3 {
+    display: none !important;
+}
+
+/* Animación eliminada - no se usa */
+@keyframes moviendo {
+
+    0%,
+    100% {
+        opacity: 0;
+    }
+}
+
+/* --- TIPOGRAFÍA --- */
+h1,
+h2,
+h3,
+h4 {
+    font-family: var(--font-titles);
+    font-weight: 700;
+    color: var(--text);
+    margin: 1.2rem 0;
+    text-align: center;
+    letter-spacing: 1px;
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+}
+
+/* --- FORMULARIOS Y BOTONES --- */
+/* Forzar tipografía consistente en todos los elementos interactivos */
+button,
+input,
+select,
+textarea {
+    font-family: var(--font-ui, 'Outfit'), sans-serif !important;
+    padding: 0.9rem 1.2rem;
+    border-radius: var(--radius);
+    font-size: 1rem;
+    font-family: var(--font-main);
+    transition: var(--transition);
+    outline: none;
+    -webkit-appearance: none;
+    appearance: none;
+}
+
+input,
+select {
+    background: var(--input-bg);
+    border: 1px solid var(--input-border);
+    color: var(--input-text, var(--text));
+    backdrop-filter: blur(4px);
+    width: 100%;
+}
+
+[data-atmosphere="taberna"] input,
+[data-atmosphere="taberna"] select {
+    background: rgba(0, 0, 0, 0.4);
+    border-color: #8d6e63;
+    color: #fff8e1;
+}
+
+button {
+    cursor: pointer;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.6rem;
+    border: 1px solid var(--primary);
+    background: rgba(var(--primary), 0.15);
+    color: var(--primary);
+    backdrop-filter: blur(4px);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 12px rgba(0, 0, 0, 0.2);
+    background: var(--primary);
+    color: #000;
+}
+
+[data-atmosphere="taberna"] button:hover {
+    color: #3e2723;
+}
+
+/* Feedback táctil para todos los botones */
+button:active,
+.btn:active,
+.btn-primary:active,
+.btn-secondary:active,
+.btn-danger:active,
+.btn-success:active,
+.btn-small:active,
+.icon-btn:active,
+.stepper-btn:active {
+    transform: scale(0.95) !important;
+    filter: brightness(0.9);
+    transition: transform 0.1s cubic-bezier(0.4, 0, 0.2, 1) !important;
+}
+
+button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+    transform: none;
+    background: rgba(150, 150, 150, 0.1) !important;
+    border-color: transparent !important;
+    color: #888 !important;
+    box-shadow: none !important;
+}
+
+.hidden {
+    display: none !important;
+}
+
+/* ============================================
+   SCROLLBAR PERSONALIZADA GLOBAL (ELEGANTE Y DISCRETA)
+   ============================================ */
+/* Estilos para navegadores basados en WebKit (Chrome, Safari, Edge) */
+* {
+    scrollbar-width: thin;
+    scrollbar-color: #475569 transparent;
+}
+
+*::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+}
+
+*::-webkit-scrollbar-track {
+    background: transparent;
+    border-radius: 10px;
+}
+
+*::-webkit-scrollbar-thumb {
+    background: #475569;
+    border-radius: 10px;
+    border: none;
+    transition: background 0.2s ease;
+}
+
+*::-webkit-scrollbar-thumb:hover {
+    background: #64748b;
+}
+
+/* Estilos específicos para Firefox */
+* {
+    scrollbar-width: thin;
+    scrollbar-color: #475569 transparent;
+}
+
+/* ANIMACIONES */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.fade-in {
+    animation: fadeIn 0.4s ease-out forwards;
+}
+
+@keyframes pulse {
+    0% {
+        transform: scale(1);
+    }
+
+    50% {
+        transform: scale(1.05);
+    }
+
+    100% {
+        transform: scale(1);
+    }
+}
+
+.pulse {
+    animation: pulse 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+@keyframes pulse-error {
+
+    0%,
+    100% {
+        border-color: var(--danger);
+        box-shadow: 0 0 0 transparent;
+    }
+
+    50% {
+        border-color: var(--danger);
+        box-shadow: 0 0 15px var(--danger);
+        transform: translateX(5px);
+    }
+}
+
+.pulse-error {
+    animation: pulse-error 0.4s ease;
+}
+
+/* --- UTILITIES (SHADCN/TAILWIND COMPATIBILITY) --- */
+.bg-background {
+    background-color: hsl(var(--background));
+}
+
+.bg-card {
+    background-color: hsl(var(--card));
+}
+
+.text-foreground {
+    color: hsl(var(--foreground));
+}
+
+.text-muted-foreground {
+    color: hsl(var(--muted-foreground));
+}
+
+.border-border {
+    border-color: hsl(var(--border));
+}
+
+/* Fallback para glass-panel si se decide migrar completamente */
+.settings-dashboard-screen {
+    background-color: hsl(var(--background));
+}
+
+/* --- 1. DESBLOQUEO DE INTERACCIÓN (CRÍTICO) --- */
+/* Asegurar que el fondo no tape el contenido */
+#aurora-container,
+#confetti-canvas {
+    z-index: -1 !important;
+    pointer-events: none !important;
+}
+
+/* Elevar la interfaz por encima del fondo */
+.header-section,
+.screen,
+.mobile-bottom-nav {
+    z-index: 10 !important;
+    /* Estaba en 50 header, ahora unificamos capas */
+    position: relative;
+}
+
+/* Corrección específica para header para que tape el contenido al hacer scroll si tuviera fondo, 
+   pero aqui queremos asegurar que este sobre la screen */
+.header-section {
+    z-index: 50 !important;
+}
+
+/* El menú desplegable debe estar ENCIMA de todo */
+.profile-dropdown-menu {
+    z-index: 1000 !important;
+    /* Estilos visuales críticos */
+    background: rgba(20, 20, 35, 0.95) !important;
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+}
+
+/* Los modales deben estar ENCIMA del menú */
+.modal {
+    z-index: 2000 !important;
+}
+
+/* --- 2. FEEDBACK VISUAL (MAQUILLAJE) --- */
+/* Forzar manita en todo lo que tenga acción */
+[data-action],
+button,
+.menu-card,
+.clickable {
+    cursor: pointer !important;
+    touch-action: manipulation;
+}
+
+/* Efecto al pulsar (Feedback táctil) */
+[data-action]:active,
+button:active {
+    transform: scale(0.96);
+    opacity: 0.9;
+}
+
+/* Estilo para tarjetas del menú para que parezcan botones */
+.menu-card {
+    transition: transform 0.2s, box-shadow 0.2s, border-color 0.2s;
+}
+
+.menu-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+    border-color: var(--primary, #ffd700);
+}
+
+/* --- CORRECCIÓN DE CAPAS DEL HEADER (CRÍTICO) --- */
+.header-section {
+    position: absolute;
+    /* Flota sobre el contenido */
+    top: 0;
+    left: 0;
+    width: 100%;
+    z-index: 50 !important;
+    pointer-events: none;
+    /* Dejar pasar clicks salvo en botones */
+    height: 60px;
+    /* Altura reservada visualmente */
+}
+
+/* Asegurar que el contenido del header sí reciba clicks */
+.header-section>* {
+    pointer-events: auto;
+}
+
+/* El wrapper del menú debe ser clicable y estar encima */
+.profile-menu-wrapper {
+    position: relative;
+    z-index: 501 !important;
+    pointer-events: auto !important;
+}
+
+/* Asegurar que el menú desplegable flote correctamente */
+.profile-dropdown-menu {
+    position: absolute;
+    top: 100%;
+    right: 0;
+    z-index: 1000 !important;
+    min-width: 200px;
+}
+
+/* Forzar que el botón del avatar reciba clics */
+#profile-avatar-btn {
+    position: relative;
+    z-index: 502 !important;
+    pointer-events: auto !important;
+}
+
+/* Asegurar que cualquier botón dentro del header sea clicable */
+.header-section button,
+.header-section [data-action] {
+    pointer-events: auto !important;
+    z-index: 502 !important;
+}
+
+/* ============================================
+   FIXES DE EMERGENCIA (NAVEGACIÓN BLINDADA)
+   ============================================ */
+
+/* 1. NAVEGACIÓN BLINDADA - Reglas específicas para .screen */
+.screen:not(.active) {
+    display: none !important;
+    /* Oculto por defecto con máxima prioridad */
+    opacity: 0 !important;
+    pointer-events: none !important;
+    /* Asegura que no se pueda hacer click en pantallas ocultas */
+    visibility: hidden !important;
+    z-index: -1 !important;
+}
+
+.screen.active {
+    display: flex !important;
+    /* Flex para layout vertical */
+    flex-direction: column;
+    opacity: 1 !important;
+    pointer-events: auto !important;
+    visibility: visible !important;
+    z-index: 10 !important;
+    /* Siempre encima */
+    position: relative;
+    width: 100%;
+    min-height: 100vh;
+}
+
+/* 2. ASEGURAR VISIBILIDAD DE ELEMENTOS INTERACTIVOS */
+/* SOLO en pantallas de JUEGO donde puede haber solapamientos */
+#game button,
+#game .btn,
+#setup button,
+#setup .btn {
+    position: relative;
+    z-index: 100;
+}
+
+/* 3. ARREGLO DE SOLAPAMIENTOS ESPECÍFICOS */
+.header-section {
+    z-index: 500 !important;
+}
+
+/* Asegurar que el botón de atrás flotante se vea */
+.back-btn,
+.back-btn-fixed {
+    z-index: 9999 !important;
+    /* Encima de todo */
+}

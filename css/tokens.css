@@ -1,0 +1,131 @@
+/* TOKENS.CSS - Variables de Diseño (Design Tokens) */
+
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@400;700&family=Inter:wght@400;600&display=swap');
+
+@font-face {
+    font-family: 'Playfair Display';
+    font-style: normal;
+    font-weight: 400;
+    font-display: swap;
+    src: local('Playfair Display'), local('PlayfairDisplay-Regular');
+}
+
+@font-face {
+    font-family: 'Playfair Display';
+    font-style: normal;
+    font-weight: 700;
+    font-display: swap;
+    src: local('Playfair Display Bold'), local('PlayfairDisplay-Bold');
+}
+
+:root {
+    /* --- VARIABLES GLOBALES BASE --- */
+    --radius: 20px;
+    --shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.3);
+    --transition: all 0.25s cubic-bezier(0.25, 0.8, 0.25, 1);
+    --font-main: 'Outfit', sans-serif;
+    --font-numbers: 'Inter', sans-serif;
+    --font-titles: 'Outfit', sans-serif;
+
+    /* Capas */
+    --z-back: -1;
+    --z-normal: 1;
+    --z-fixed: 100;
+    --z-overlay: 200;
+    --z-modal: 999;
+    --z-toast: 1000;
+
+    /* Colores Funcionales */
+    --success: #00e676;
+    --danger: #ff1744;
+    --warning: #ff9100;
+
+    /* --- TEMA DEFAULT (LIGHT/BLANCO) --- */
+    --bg-color: #f8fafc;
+    --text: #0f172a;
+    --text-sec: #64748b;
+    --primary: #0066ff;
+    --input-bg: #ffffff;
+    --input-border: #cbd5e1;
+    --glass-bg: rgba(255, 255, 255, 0.85);
+}
+
+/* Explicit Light Theme */
+.light,
+[data-theme="light"] {
+    --bg-color: #f8fafc;
+    --text: #0f172a;
+    --text-sec: #64748b;
+    --glass-bg: rgba(255, 255, 255, 0.9);
+    --input-bg: #ffffff;
+    --input-border: #cbd5e1;
+}
+
+/* --- TEMA OSCURO (MODO NOCHE) --- */
+[data-theme="dark"],
+.dark {
+    --bg-color: #0f1419;
+    --text: #e8eaed;
+    --text-sec: rgba(232, 234, 237, 0.75);
+    --primary: #5b8def;
+    --input-bg: rgba(0, 0, 0, 0.3);
+    --input-border: rgba(255, 255, 255, 0.1);
+    --glass-bg: rgba(26, 35, 50, 0.85);
+}
+
+/* --- ATMÓSFERA: CASINO ROYALE --- */
+/* --- ATMÓSFERA: CASINO ROYALE --- */
+[data-atmosphere="casino"] {
+    --bg-color: #050505 !important;
+    --app-bg-image: radial-gradient(circle at 50% 0%, #1a1a1a 0%, #050505 100%) !important;
+
+    /* Restaurar paneles oscuros y lujosos */
+    --glass-bg: rgba(10, 10, 10, 0.95) !important;
+    --glass-border: 1px solid #d4af37 !important;
+    /* Borde dorado */
+
+    /* Textos de alto contraste */
+    --text: #e5e7eb !important;
+    /* Plata */
+    --text-main: #e5e7eb !important;
+    --text-panel: #f3e5ab !important;
+    /* Oro claro */
+
+    /* Inputs oscuros */
+    --input-bg: #000000 !important;
+    --input-border: #d4af37 !important;
+    --input-text: #f3e5ab !important;
+    --primary: #d4af37 !important;
+}
+
+/* --- NUEVO MODO TABERNA (REINICIO) --- */
+[data-atmosphere="taberna"] {
+    /* 1. Fondo de Madera (Procedural) */
+    --app-bg-color: #261810;
+    --app-bg-image:
+        repeating-linear-gradient(90deg, transparent 0, transparent 4px, rgba(0, 0, 0, 0.2) 4px, rgba(0, 0, 0, 0.2) 5px),
+        radial-gradient(circle at center, rgba(62, 39, 35, 0.4) 0%, #150d08 100%),
+        linear-gradient(to bottom, #3e2723, #281810);
+
+    /* 2. ESTRUCTURA INVISIBLE (La clave para quitar la tabla) */
+    --glass-bg: transparent !important;
+    /* Fondo transparente para contenedores grandes */
+    --glass-border: transparent !important;
+    /* Sin bordes flotantes */
+    --glass-blur: none !important;
+    /* Sin efecto borroso */
+    --shadow: none !important;
+
+    /* 3. PANELES DE PAPEL (Para leer textos) */
+    --panel-bg: #eaddcf;
+    /* Beige Papel */
+    --panel-border: 2px solid #5d4037;
+    /* Borde madera */
+    --text-panel: #3e2723;
+    /* Texto Marrón Oscuro */
+
+    /* 4. Textos Generales */
+    --text: #eaddcf;
+    /* Claro (para leerse sobre madera si flota) */
+    --primary: #8d6e63;
+}

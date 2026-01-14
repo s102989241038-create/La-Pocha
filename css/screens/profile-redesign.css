@@ -1,0 +1,342 @@
+/* PROFILE REDESIGN CSS - Modern Card Layout */
+
+/* ============================================
+   RESPONSIVE STATS GRID
+   ============================================ */
+
+.profile-key-stats-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+    gap: 1rem;
+    margin-top: 0;
+}
+
+/* Individual stat cards - more compact and modern */
+.stat-item {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 1rem;
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 12px;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.stat-item:hover {
+    background: rgba(255, 255, 255, 0.06);
+    border-color: rgba(255, 215, 0, 0.3);
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+}
+
+.stat-item .stat-icon {
+    font-size: 2rem;
+    flex-shrink: 0;
+    filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.3));
+}
+
+.stat-item .stat-info {
+    display: flex;
+    flex-direction: column;
+    gap: 0.15rem;
+}
+
+.stat-item .stat-value {
+    font-size: 1.75rem;
+    font-weight: 800;
+    color: var(--primary);
+    line-height: 1;
+    font-family: 'Teko', sans-serif;
+    text-shadow: 0 0 10px rgba(91, 141, 239, 0.4);
+}
+
+.stat-item .stat-label {
+    font-size: 0.75rem;
+    color: var(--text-sec);
+    opacity: 0.9;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    font-weight: 600;
+}
+
+/* ============================================
+   COMPACT SEASON SECTION
+   ============================================ */
+
+.profile-season {
+    padding: 1.25rem 1.5rem !important;
+}
+
+.season-content {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+}
+
+.season-level {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.level-number {
+    font-size: 1.2rem !important;
+    font-weight: 700 !important;
+}
+
+.level-badge {
+    font-size: 1.25rem;
+}
+
+.xp-progress-container {
+    margin: 0;
+}
+
+.xp-progress-bar {
+    height: 10px;
+    background: rgba(0, 0, 0, 0.3);
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.2);
+}
+
+.xp-progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--primary), var(--accent));
+    border-radius: 10px;
+    transition: width 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+    box-shadow: 0 0 10px rgba(91, 141, 239, 0.6);
+}
+
+.xp-info {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 0.85rem;
+    opacity: 0.8;
+}
+
+.xp-current {
+    font-weight: 600;
+    color: var(--text);
+}
+
+.xp-timer {
+    color: var(--text-sec);
+    font-weight: 500;
+}
+
+/* ============================================
+   IMPROVED ACHIEVEMENTS SECTION
+   ============================================ */
+
+.profile-achievements {
+    padding: 1.5rem !important;
+}
+
+.achievements-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1.25rem;
+}
+
+.profile-section-title {
+    margin: 0 !important;
+}
+
+.achievements-counter {
+    display: flex;
+    align-items: baseline;
+    gap: 0.25rem;
+}
+
+.counter-current {
+    font-size: 1.75rem;
+    font-weight: 800;
+    color: var(--primary);
+    font-family: 'Teko', sans-serif;
+}
+
+.counter-separator {
+    font-size: 1.25rem;
+    opacity: 0.5;
+}
+
+.counter-total {
+    font-size: 1.25rem;
+    font-weight: 600;
+    opacity: 0.7;
+}
+
+.counter-label {
+    margin-left: 0.5rem;
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    opacity: 0.6;
+}
+
+.achievements-progress-visual {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 1.5rem;
+    align-items: center;
+}
+
+.progress-ring-container {
+    position: relative;
+    width: 100px;
+    height: 100px;
+}
+
+.progress-ring {
+    transform: rotate(-90deg);
+}
+
+.progress-ring-bg {
+    fill: none;
+    stroke: rgba(255, 255, 255, 0.1);
+    stroke-width: 6;
+}
+
+.progress-ring-fill {
+    fill: none;
+    stroke: var(--primary);
+    stroke-width: 6;
+    stroke-linecap: round;
+    transition: stroke-dashoffset 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.progress-ring-text {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+}
+
+.ring-percent {
+    font-size: 1.5rem;
+    font-weight: 800;
+    color: var(--primary);
+    font-family: 'Teko', sans-serif;
+}
+
+.achievements-summary {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+}
+
+.summary-text {
+    margin: 0;
+    font-size: 0.9rem;
+    opacity: 0.8;
+    line-height: 1.5;
+}
+
+.btn-achievements-more {
+    padding: 0.625rem 1.25rem;
+    background: rgba(255, 215, 0, 0.1);
+    border: 1px solid rgba(255, 215, 0, 0.3);
+    color: #FFD700;
+    border-radius: 8px;
+    font-weight: 600;
+    font-size: 0.875rem;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    align-self: flex-start;
+}
+
+.btn-achievements-more:hover {
+    background: rgba(255, 215, 0, 0.2);
+    border-color: rgba(255, 215, 0, 0.5);
+    transform: translateX(4px);
+}
+
+/* ============================================
+   HISTORY EMPTY STATE
+   ============================================ */
+
+.empty-state-history {
+    text-align: center;
+    padding: 4rem 2rem;
+    max-width: 500px;
+    margin: 0 auto;
+}
+
+.empty-state-history .empty-icon {
+    font-size: 5rem;
+    margin-bottom: 1.5rem;
+    opacity: 0.5;
+    filter: grayscale(0.3);
+}
+
+.empty-state-history h3 {
+    font-size: 1.75rem;
+    font-weight: 800;
+    margin: 0 0 0.75rem 0;
+    color: var(--text);
+    font-family: 'Oswald', sans-serif;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+}
+
+.empty-state-history p {
+    color: var(--text-sec);
+    margin: 0 0 0.5rem 0;
+    line-height: 1.6;
+    font-size: 1rem;
+}
+
+.empty-state-history .empty-tip {
+    font-size: 0.9rem;
+    opacity: 0.75;
+    margin-bottom: 2rem;
+    font-style: italic;
+}
+
+.empty-state-history .btn-large {
+    padding: 1rem 2rem;
+    font-size: 1.1rem;
+    font-weight: 700;
+}
+
+/* ============================================
+   RESPONSIVE ADJUSTMENTS
+   ============================================ */
+
+@media (max-width: 768px) {
+    .profile-key-stats-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .achievements-progress-visual {
+        grid-template-columns: 1fr;
+        text-align: center;
+    }
+
+    .progress-ring-container {
+        margin: 0 auto;
+    }
+
+    .btn-achievements-more {
+        align-self: center;
+    }
+}
+
+@media (max-width: 480px) {
+    .stat-item {
+        padding: 0.875rem;
+    }
+
+    .stat-item .stat-icon {
+        font-size: 1.75rem;
+    }
+
+    .stat-item .stat-value {
+        font-size: 1.5rem;
+    }
+}

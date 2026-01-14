@@ -1,0 +1,204 @@
+/* THEME-READABILITY.CSS - Contrast fixes for all themes */
+
+/* ========== CYBERPUNK THEME READABILITY ========== */
+[data-atmosphere="cyberpunk"] .profile-dropdown-menu {
+    background: rgba(15, 12, 41, 0.95) !important;
+    border: 1.5px solid #00d2ff !important;
+    box-shadow: 0 10px 50px rgba(0, 210, 255, 0.3) !important;
+}
+
+[data-atmosphere="cyberpunk"] .profile-dropdown-header {
+    background: rgba(58, 123, 213, 0.2) !important;
+    border-bottom: 1px solid rgba(0, 210, 255, 0.3) !important;
+}
+
+[data-atmosphere="cyberpunk"] .profile-dropdown-name {
+    color: #00d2ff !important;
+    text-shadow: 0 0 10px rgba(0, 210, 255, 0.5) !important;
+}
+
+[data-atmosphere="cyberpunk"] .profile-dropdown-status {
+    color: rgba(255, 255, 255, 0.8) !important;
+}
+
+[data-atmosphere="cyberpunk"] .menu-item-btn {
+    background: rgba(0, 210, 255, 0.05) !important;
+    border: 1px solid rgba(0, 210, 255, 0.3) !important;
+    color: #ffffff !important;
+}
+
+[data-atmosphere="cyberpunk"] .menu-item-btn:hover {
+    background: rgba(0, 210, 255, 0.2) !important;
+    border-color: #00d2ff !important;
+    box-shadow: 0 0 15px rgba(0, 210, 255, 0.4) !important;
+}
+
+[data-atmosphere="cyberpunk"] .menu-card,
+[data-atmosphere="cyberpunk"] .glass-panel {
+    background: rgba(15, 12, 41, 0.8) !important;
+    border-color: rgba(0, 210, 255, 0.3) !important;
+    color: #ffffff !important;
+}
+
+[data-atmosphere="cyberpunk"] h1,
+[data-atmosphere="cyberpunk"] h2,
+[data-atmosphere="cyberpunk"] h3,
+[data-atmosphere="cyberpunk"] .logo {
+    color: #00d2ff !important;
+    text-shadow: 0 0 20px rgba(0, 210, 255, 0.6) !important;
+}
+
+[data-atmosphere="cyberpunk"] p,
+[data-atmosphere="cyberpunk"] span:not(.m-icon),
+[data-atmosphere="cyberpunk"] label {
+    color: rgba(255, 255, 255, 0.9) !important;
+}
+
+/* ========== DARK MODE READABILITY ========== */
+[data-atmosphere="dark"] .profile-dropdown-menu {
+    background: rgba(26, 35, 50, 0.95) !important;
+    border: 1px solid rgba(91, 141, 239, 0.3) !important;
+}
+
+[data-atmosphere="dark"] .menu-item-btn {
+    background: rgba(91, 141, 239, 0.05) !important;
+    border: 1px solid rgba(91, 141, 239, 0.2) !important;
+    color: #e8eaed !important;
+}
+
+[data-atmosphere="dark"] .menu-item-btn:hover {
+    background: rgba(91, 141, 239, 0.15) !important;
+    border-color: #5b8def !important;
+}
+
+[data-atmosphere="dark"] .menu-card,
+[data-atmosphere="dark"] .glass-panel {
+    background: rgba(26, 35, 50, 0.85) !important;
+    color: #e8eaed !important;
+}
+
+[data-atmosphere="dark"] .profile-dropdown-name {
+    color: #5b8def !important;
+}
+
+/* ========== LIGHT MODE READABILITY ========== */
+[data-atmosphere="light"] .profile-dropdown-menu,
+html[data-theme="light"] .profile-dropdown-menu {
+    background: rgba(255, 255, 255, 0.98) !important;
+    border: 1px solid rgba(15, 23, 42, 0.15) !important;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15) !important;
+}
+
+[data-atmosphere="light"] .profile-dropdown-header,
+html[data-theme="light"] .profile-dropdown-header {
+    background: rgba(59, 130, 246, 0.08) !important;
+    border-bottom: 1px solid rgba(15, 23, 42, 0.1) !important;
+}
+
+[data-atmosphere="light"] .menu-item-btn,
+html[data-theme="light"] .menu-item-btn {
+    background: rgba(59, 130, 246, 0.05) !important;
+    border: 1px solid rgba(15, 23, 42, 0.15) !important;
+    color: #0f172a !important;
+}
+
+[data-atmosphere="light"] .menu-item-btn:hover,
+html[data-theme="light"] .menu-item-btn:hover {
+    background: rgba(59, 130, 246, 0.15) !important;
+    border-color: #3b82f6 !important;
+}
+
+[data-atmosphere="light"] .menu-card,
+[data-atmosphere="light"] .glass-panel,
+html[data-theme="light"] .menu-card,
+html[data-theme="light"] .glass-panel {
+    background: rgba(255, 255, 255, 0.9) !important;
+    color: #0f172a !important;
+    border-color: rgba(15, 23, 42, 0.12) !important;
+}
+
+[data-atmosphere="light"] .profile-dropdown-name,
+html[data-theme="light"] .profile-dropdown-name {
+    color: #3b82f6 !important;
+}
+
+[data-atmosphere="light"] h1,
+[data-atmosphere="light"] h2,
+[data-atmosphere="light"] h3,
+[data-atmosphere="light"] .logo,
+html[data-theme="light"] h1,
+html[data-theme="light"] h2,
+html[data-theme="light"] h3,
+html[data-theme="light"] .logo {
+    color: #0f172a !important;
+    text-shadow: none !important;
+}
+
+/* ========== ENSURE BUTTON TEXT IS ALWAYS READABLE ========== */
+.main-action-button,
+.main-action-button-secondary,
+.secondary-menu-btn {
+    font-weight: 700 !important;
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.2) !important;
+}
+
+/* Dark themes: ensure bright text on buttons */
+[data-atmosphere="dark"] .main-action-button,
+[data-atmosphere="dark"] .secondary-menu-btn,
+[data-atmosphere="cyberpunk"] .main-action-button,
+[data-atmosphere="cyberpunk"] .secondary-menu-btn {
+    color: #ffffff !important;
+}
+
+/* Light theme: ensure dark text on buttons */
+[data-atmosphere="light"] .main-action-button,
+[data-atmosphere="light"] .secondary-menu-btn {
+    color: #0f172a !important;
+}
+
+/* Taberna: texto blanco visible */
+[data-atmosphere="taberna"] .main-action-button,
+[data-atmosphere="taberna"] .secondary-menu-btn {
+    color: #ffffff !important;
+    /* Blanco con sombra para legibilidad */
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.8) !important;
+}
+
+/* =========================================================
+   FIX FINAL TABERNA - OVERRIDE DE LEGIBILIDAD
+   (Forzamos transparencia en la mesa, manteniendo legibilidad en textos)
+   ========================================================= */
+
+/* 1. Hacemos INVISIBLE la estructura de la mesa y contenedores grandes */
+html[data-atmosphere="taberna"] body #game,
+html[data-atmosphere="taberna"] body #game .table-container,
+html[data-atmosphere="taberna"] body #game .game-container,
+html[data-atmosphere="taberna"] body #game .glass-panel:not(.score-board):not(.round-info):not(.quick-summary):not(.toast):not(.modal-content):not(.warning-box) {
+    background: transparent !important;
+    background-color: transparent !important;
+    background-image: none !important;
+    border: none !important;
+    box-shadow: none !important;
+    backdrop-filter: none !important;
+}
+
+/* 2. También limpiamos el tapete de cartas si tiene fondo */
+html[data-atmosphere="taberna"] body #game .game-table {
+    background: transparent !important;
+    border: none !important;
+    box-shadow: none !important;
+}
+
+/* 3. PROTECCIÓN DE TEXTO: Aseguramos que los paneles de info SÍ tengan fondo */
+html[data-atmosphere="taberna"] body #game .score-board,
+html[data-atmosphere="taberna"] body #game .round-info,
+html[data-atmosphere="taberna"] body #game .quick-summary,
+html[data-atmosphere="taberna"] body #game .toast,
+html[data-atmosphere="taberna"] body #game .modal-content {
+    background-color: #eaddcf !important;
+    /* Color Papel */
+    color: #3e2723 !important;
+    /* Texto oscuro para leerse bien */
+    border: 2px solid #5d4037 !important;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.5) !important;
+}

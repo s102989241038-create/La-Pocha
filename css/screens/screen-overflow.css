@@ -1,0 +1,49 @@
+/* SCREEN-OVERFLOW.CSS - Scroll Nativo Invisible */
+
+.screen {
+    /* Posicionamiento absoluto para llenar la "Caja Fuerte" del body */
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100% !important;
+    height: 100%;
+    max-width: none !important;
+    /* Asegurar que el área táctil sea toda la pantalla */
+    margin: 0 !important;
+
+    /* --- MOTOR DE SCROLL --- */
+    overflow-y: auto;
+    /* Permitir scroll vertical */
+    overflow-x: hidden;
+    /* Prohibir scroll horizontal */
+
+    /* Clave para suavidad nativa en iOS (Elastic Scrolling) */
+    -webkit-overflow-scrolling: touch;
+
+    /* IMPORTANTE: No usar overscroll-behavior aquí para mantener el rebote nativo */
+
+    /* --- ESPACIADO --- */
+    box-sizing: border-box;
+    padding-top: 80px;
+    /* Espacio para Header */
+
+    /* Espacio inferior inteligente (Barra navegación + Zona segura iPhone) */
+    padding-bottom: calc(100px + env(safe-area-inset-bottom));
+    padding-left: 0;
+    /* ELIMINADO INTERNAMENTE: El padding va en el contenido */
+    padding-right: 0;
+
+    /* --- OCULTAR BARRA DE SCROLL (Invisible pero funcional) --- */
+    /* Firefox */
+    scrollbar-width: none;
+    /* IE/Edge legacy */
+    -ms-overflow-style: none;
+}
+
+/* Chrome, Safari, Opera */
+.screen::-webkit-scrollbar {
+    display: none;
+    width: 0;
+    height: 0;
+    background: transparent;
+}

@@ -1,0 +1,399 @@
+/* GLOBAL.CSS - Unified Design System & Base Styles
+   Replaces tokens.css and base.css
+*/
+
+/* --- 1. TYPOGRAPHY IMPORT --- */
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Open+Sans:wght@400;600&display=swap');
+
+:root {
+    /* --- MODERN PALETTE (PROFESSIONAL) --- */
+    /* Primary: Deep Royal Blue */
+    --primary-color: #2563eb;
+    /* Modern bright blue */
+    --primary-dark: #1e40af;
+    /* Darker shade for hover */
+    /* Secondary: Gold/Amber for accents */
+    --secondary-color: #f59e0b;
+
+    /* Backgrounds: Neutral, clean, non-stark whites */
+    --bg-main: #f3f4f6;
+    /* Cool gray 100 */
+    --bg-panel: #ffffff;
+    --bg-card: rgba(255, 255, 255, 0.9);
+
+    /* Text: High Contrast & Readability */
+    --text-primary: #111827;
+    /* Gray 900 - Almost black */
+    --text-secondary: #4b5563;
+    /* Gray 600 - Readable gray */
+    --text-inverse: #ffffff;
+
+    /* Functional */
+    --success: #10b981;
+    --danger: #ef4444;
+    --warning: #f59e0b;
+
+    /* === DESIGN TOKENS SYSTEM === */
+
+    /* --- Z-INDEX HIERARCHY --- */
+    /* Eliminates chaotic z-index values (100, 100002, 9999999, etc.) */
+    --z-back: -1;
+    /* Background elements (aurora, patterns) */
+    --z-base: 0;
+    /* Base layer */
+    --z-content: 10;
+    /* Normal content, active screens */
+    --z-fixed-ui: 100;
+    /* Fixed buttons, nav bars */
+    --z-dropdown: 200;
+    /* Dropdowns, tooltips */
+    --z-overlay: 300;
+    /* Side panels, sheets */
+    --z-modal: 500;
+    /* Modals, dialogs */
+    --z-toast: 800;
+    /* Toast notifications */
+    --z-loader: 1000;
+    /* Loading screens */
+    --z-critical: 9999;
+    /* Critical errors, absolute top */
+
+    /* --- SPACING SYSTEM --- */
+    /* Based on 4px base unit for consistency */
+    --space-0: 0;
+    --space-1: 0.25rem;
+    /* 4px */
+    --space-2: 0.5rem;
+    /* 8px */
+    --space-3: 0.75rem;
+    /* 12px */
+    --space-4: 1rem;
+    /* 16px - base */
+    --space-5: 1.25rem;
+    /* 20px */
+    --space-6: 1.5rem;
+    /* 24px */
+    --space-8: 2rem;
+    /* 32px */
+    --space-10: 2.5rem;
+    /* 40px */
+    --space-12: 3rem;
+    /* 48px */
+    --space-16: 4rem;
+    /* 64px */
+    --space-20: 5rem;
+    /* 80px */
+
+    /* --- BORDER RADIUS SYSTEM --- */
+    --radius-none: 0;
+    --radius-sm: 6px;
+    --radius-md: 12px;
+    /* Default - already used */
+    --radius-lg: 16px;
+    --radius-xl: 24px;
+    --radius-2xl: 32px;
+    --radius-full: 9999px;
+    /* Circular (pills, avatars) */
+
+    /* Legacy compatibility */
+    --radius: var(--radius-md);
+
+    /* --- SHADOW SYSTEM --- */
+    /* Elevation levels for depth hierarchy */
+    --shadow-none: none;
+    --shadow-xs: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+    --shadow-sm: 0 1px 3px 0 rgba(0, 0, 0, 0.1), 0 1px 2px 0 rgba(0, 0, 0, 0.06);
+    --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+    --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+    --shadow-xl: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+    --shadow-2xl: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+
+    /* --- ANIMATION SYSTEM --- */
+    /* Consistent durations */
+    --duration-fast: 150ms;
+    --duration-normal: 250ms;
+    --duration-slow: 350ms;
+
+    /* Easing functions */
+    --easing-standard: cubic-bezier(0.4, 0, 0.2, 1);
+    /* Material Design standard */
+    --easing-enter: cubic-bezier(0, 0, 0.2, 1);
+    /* Deceleration */
+    --easing-exit: cubic-bezier(0.4, 0, 1, 1);
+    /* Acceleration */
+
+    /* --- RESPONSIVE BREAKPOINTS --- */
+    /* For use in media queries */
+    --breakpoint-sm: 640px;
+    /* Mobile large */
+    --breakpoint-md: 768px;
+    /* Tablet */
+    --breakpoint-lg: 1024px;
+    /* Desktop small */
+    --breakpoint-xl: 1280px;
+    /* Desktop large */
+    --breakpoint-2xl: 1536px;
+    /* Desktop ultra */
+
+    /* --- LEGACY TOKEN MAPPING (For compatibility) --- */
+    --primary: var(--primary-color);
+    --text: var(--text-primary);
+    --background: var(--bg-main);
+    --foreground: var(--text-primary);
+    --input-bg: var(--bg-panel);
+    --input-border: #d1d5db;
+    /* Gray 300 */
+    --transition: all var(--duration-normal) var(--easing-standard);
+
+    /* Fonts */
+    --font-main: 'Montserrat', sans-serif;
+    --font-titles: 'Montserrat', sans-serif;
+    --font-numbers: 'Open Sans', sans-serif;
+
+    /* Layers (DEPRECATED - use --z-* variables) */
+    --z-normal: var(--z-content);
+    --z-overlay: 200;
+    --z-modal: 999;
+    --z-toast: 1000;
+}
+
+/* --- THEME OVERRIDES --- */
+
+/* Dark Mode */
+[data-theme="dark"],
+.dark {
+    --bg-main: #0f172a;
+    /* Slate 900 */
+    --bg-panel: #1e293b;
+    /* Slate 800 */
+    --bg-card: rgba(30, 41, 59, 0.9);
+    --text-primary: #f3f4f6;
+    /* Gray 100 */
+    --text-secondary: #9ca3af;
+    /* Gray 400 */
+    --input-bg: #1e293b;
+    --input-border: #334155;
+    --primary-color: #3b82f6;
+    /* Lighter blue for dark mode */
+}
+
+/* Taberna Mode (Preserved from tokens.css) */
+[data-atmosphere="taberna"] {
+    --bg-main: #2c1e14;
+    --primary-color: #8d6e63;
+    --text-primary: #eaddcf;
+    --bg-panel: #eaddcf;
+
+    /* Rustic Texture Override */
+    --app-bg-image: repeating-linear-gradient(90deg, transparent 0, transparent 4px, rgba(0, 0, 0, 0.2) 4px, rgba(0, 0, 0, 0.2) 5px),
+        radial-gradient(circle at center, rgba(62, 39, 35, 0.4) 0%, #150d08 100%),
+        linear-gradient(to bottom, #3e2723, #281810);
+}
+
+/* Casino Mode (Preserved from tokens.css) */
+[data-atmosphere="casino"] {
+    --bg-main: #050505;
+    --primary-color: #d4af37;
+    /* Gold */
+    --text-primary: #e5e7eb;
+    --bg-panel: rgba(10, 10, 10, 0.95);
+    /* Extra Gold Accents */
+    --glass-border: 1px solid #d4af37;
+}
+
+
+/* --- 2. RESET & BASE --- */
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    -webkit-tap-highlight-color: transparent;
+}
+
+html {
+    height: 100%;
+    width: 100%;
+    overflow: hidden;
+    /* App-like feel */
+}
+
+body {
+    background-color: var(--bg-main);
+    color: var(--text-primary);
+    font-family: var(--font-main);
+    font-size: 16px;
+    line-height: 1.6;
+    height: 100%;
+    width: 100%;
+    overflow: hidden;
+    transition: background-color 0.3s ease, color 0.3s ease;
+
+    /* Theme Background handling */
+    background-image: var(--app-bg-image, none);
+    background-size: cover;
+    background-attachment: fixed;
+}
+
+/* --- 3. COMPONENTS --- */
+
+/* Buttons: Modern, Pill-shaped or soft rounded, solid colors */
+button {
+    font-family: var(--font-main);
+    font-weight: 600;
+    font-size: 0.95rem;
+    padding: 0.75rem 1.5rem;
+    border: none;
+    border-radius: var(--radius);
+    background-color: var(--primary-color);
+    color: var(--text-inverse);
+    cursor: pointer;
+    transition: var(--transition);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    box-shadow: var(--shadow-sm);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+button:hover {
+    background-color: var(--primary-dark);
+    box-shadow: var(--shadow-md);
+    transform: translateY(-1px);
+}
+
+button:active {
+    transform: translateY(0);
+    filter: brightness(0.95);
+}
+
+button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+    background-color: #9ca3af !important;
+    transform: none;
+    box-shadow: none;
+}
+
+/* Inputs: Clean, readable, subtle borders */
+input,
+select,
+textarea {
+    font-family: var(--font-main);
+    font-size: 1rem;
+    padding: 0.8rem 1rem;
+    border: 1px solid var(--input-border);
+    border-radius: var(--radius);
+    background-color: var(--input-bg);
+    color: var(--text-primary);
+    width: 100%;
+    transition: var(--transition);
+    outline: none;
+    box-shadow: var(--shadow-sm);
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+    border-color: var(--primary-color);
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+    /* Focus ring */
+}
+
+/* Headings */
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+    font-family: var(--font-titles);
+    font-weight: 700;
+    color: var(--text-primary);
+    margin-bottom: 0.5em;
+    line-height: 1.2;
+}
+
+/* --- 4. UTILITIES & HELPERS (Preserved from base.css) --- */
+
+.hidden {
+    display: none !important;
+}
+
+/* Scrollbar styling */
+* {
+    scrollbar-width: thin;
+    scrollbar-color: var(--text-secondary) transparent;
+}
+
+*::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+}
+
+*::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+*::-webkit-scrollbar-thumb {
+    background-color: var(--text-secondary);
+    border-radius: 20px;
+    opacity: 0.5;
+}
+
+/* Animation Utils */
+.fade-in {
+    animation: fadeIn 0.4s ease-out forwards;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Performance & Layers hack from base.css */
+#aurora-container {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: var(--z-back);
+    background: var(--bg-main);
+    /* Fallback */
+    pointer-events: none;
+    transition: background 0.3s ease;
+}
+
+/* Special overrides for existing glass panels to ensure text is readable */
+.glass-panel,
+.glass-card {
+    background: var(--bg-card) !important;
+    backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    box-shadow: var(--shadow-lg);
+    border-radius: var(--radius);
+    color: var(--text-primary);
+}
+
+/* Fix for specific Taberna overrides */
+[data-atmosphere="taberna"] button {
+    background-color: #5d4037;
+    color: #ffd700;
+    border: 1px solid #3e2723;
+}
+
+[data-atmosphere="taberna"] input {
+    background-color: rgba(255, 255, 255, 0.1);
+    color: #eaddcf;
+    border-color: #8d6e63;
+}

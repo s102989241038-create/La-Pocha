@@ -1,0 +1,276 @@
+/* COMPONENTS/PANELS.CSS - Paneles Glass y Inputs */
+
+/* --- PANELES GLASS --- */
+.glass-panel {
+    background: var(--glass-bg);
+    backdrop-filter: var(--glass-blur);
+    -webkit-backdrop-filter: var(--glass-blur);
+    border: 1px solid var(--glass-border);
+    border-radius: 24px;
+    /* Bordes más redondeados y modernos */
+    box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.05),
+        0 8px 10px -6px rgba(0, 0, 0, 0.05);
+    /* Sombra elegante multicapa */
+    transition: var(--transition);
+    padding: 2rem;
+    /* Más aire para el contenido */
+    color: var(--text);
+}
+
+.glass-panel:hover {
+    box-shadow: var(--shadow-hover);
+}
+
+.glass-panel h1,
+.glass-panel h2,
+.glass-panel h3,
+.glass-panel h4 {
+    color: hsl(var(--card-foreground));
+}
+
+.glass-panel-highlight {
+    background: rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    backdrop-filter: blur(20px);
+    box-shadow: 0 0 15px var(--primary-glow);
+    color: var(--text);
+    padding: 1rem;
+    border-radius: var(--radius);
+}
+
+/* --- INPUTS GLASS --- */
+.glass-input {
+    background: var(--input-bg);
+    border: 1px solid var(--input-border);
+    color: var(--input-text, hsl(var(--foreground)));
+    backdrop-filter: blur(4px);
+    width: 100%;
+    padding: 0.9rem 1.2rem;
+    border-radius: var(--radius);
+    font-size: 1rem;
+    font-family: var(--font-main);
+    transition: var(--transition);
+    outline: none;
+    -webkit-appearance: none;
+    appearance: none;
+}
+
+[data-atmosphere="taberna"] .glass-input {
+    background: rgba(0, 0, 0, 0.4);
+    border-color: #8d6e63;
+    color: #fff8e1;
+}
+
+.glass-input:focus {
+    border-color: var(--primary);
+    box-shadow: 0 0 15px var(--primary-glow);
+}
+
+/* --- CHECKBOX PERSONALIZADO (OROS X2) --- */
+.glass-checkbox {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.8rem;
+    cursor: pointer;
+    font-weight: bold;
+    font-size: 1.1rem;
+    background: rgba(255, 255, 255, 0.1);
+    padding: 0.8rem;
+    border-radius: var(--radius);
+    border: 1px solid var(--glass-border);
+    color: var(--text);
+    transition: var(--transition);
+}
+
+.glass-checkbox:hover {
+    background: rgba(255, 255, 255, 0.2);
+}
+
+.glass-checkbox input[type="checkbox"] {
+    appearance: none;
+    -webkit-appearance: none;
+    width: 24px;
+    height: 24px;
+    background: rgba(0, 0, 0, 0.3);
+    border: 2px solid var(--primary);
+    border-radius: 6px;
+    position: relative;
+    cursor: pointer;
+    margin: 0;
+}
+
+.glass-checkbox input[type="checkbox"]:checked {
+    background: linear-gradient(135deg, #FFD700 0%, #FFA500 50%, #FF8C00 100%);
+    border-color: #FFD700;
+    box-shadow:
+        0 0 20px rgba(255, 215, 0, 0.6),
+        0 0 40px rgba(255, 215, 0, 0.4),
+        inset 0 0 10px rgba(255, 255, 255, 0.3);
+    animation: oroGlow 2s ease-in-out infinite;
+}
+
+.glass-checkbox input[type="checkbox"]:checked::after {
+    content: '✓';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    color: #000;
+    font-size: 16px;
+    font-weight: bold;
+    text-shadow: 0 0 5px rgba(255, 255, 255, 0.8);
+}
+
+.glass-checkbox input[type="checkbox"]:checked~span,
+.glass-checkbox:has(input[type="checkbox"]:checked) span {
+    color: #FFD700;
+    text-shadow: 0 0 8px rgba(255, 215, 0, 0.6);
+    font-weight: 700;
+    transition: all 0.3s ease;
+}
+
+@supports selector(:has(*)) {
+    .glass-checkbox:has(input[type="checkbox"]:checked) {
+        background: linear-gradient(135deg, rgba(255, 215, 0, 0.2) 0%, rgba(255, 165, 0, 0.15) 100%);
+        border-color: rgba(255, 215, 0, 0.6);
+        box-shadow:
+            0 0 15px rgba(255, 215, 0, 0.4),
+            inset 0 0 10px rgba(255, 215, 0, 0.1);
+        transform: scale(1.02);
+        transition: all 0.3s ease;
+    }
+}
+
+.glass-checkbox.oro-active {
+    background: linear-gradient(135deg, rgba(255, 215, 0, 0.2) 0%, rgba(255, 165, 0, 0.15) 100%);
+    border-color: rgba(255, 215, 0, 0.6);
+    box-shadow:
+        0 0 15px rgba(255, 215, 0, 0.4),
+        inset 0 0 10px rgba(255, 215, 0, 0.1);
+    transform: scale(1.02);
+    transition: all 0.3s ease;
+}
+
+@keyframes oroGlow {
+
+    0%,
+    100% {
+        box-shadow:
+            0 0 20px rgba(255, 215, 0, 0.6),
+            0 0 40px rgba(255, 215, 0, 0.4),
+            inset 0 0 10px rgba(255, 255, 255, 0.3);
+    }
+
+    50% {
+        box-shadow:
+            0 0 30px rgba(255, 215, 0, 0.8),
+            0 0 60px rgba(255, 215, 0, 0.6),
+            inset 0 0 15px rgba(255, 255, 255, 0.5);
+    }
+}
+
+/* Checkbox Oros x2 en el header - integrado en bid-counter */
+.bid-counter .oro-header-checkbox {
+    margin: 0;
+    padding: 0;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3rem;
+    cursor: pointer;
+    background: transparent;
+    border: none;
+}
+
+.bid-counter .oro-header-checkbox:hover {
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 8px;
+    padding: 0.2rem 0.4rem;
+}
+
+.bid-counter .oro-header-checkbox input[type="checkbox"] {
+    margin: 0;
+    cursor: pointer;
+    width: 18px;
+    height: 18px;
+}
+
+.bid-counter .oro-header-checkbox span {
+    user-select: none;
+    font-size: 0.85em;
+}
+
+
+/* --- SCOREBOARD & DATA TABLES --- */
+.score-table,
+.data-table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+    font-size: 0.95rem;
+    color: var(--text-primary);
+}
+
+.score-table th,
+.data-table th {
+    background-color: rgba(0, 0, 0, 0.05);
+    /* Subtle distinctive header */
+    font-weight: 700;
+    text-transform: uppercase;
+    font-size: 0.8rem;
+    letter-spacing: 0.05em;
+    padding: 0.75rem 1rem;
+    text-align: center;
+    /* Default center for headers */
+    border-bottom: 2px solid rgba(0, 0, 0, 0.1);
+    white-space: nowrap;
+}
+
+/* Align first column (names) to left usually */
+.score-table th:first-child,
+.data-table th:first-child,
+.score-table td:first-child,
+.data-table td:first-child {
+    text-align: left;
+    padding-left: 1.5rem;
+}
+
+.score-table td,
+.data-table td {
+    padding: 0.75rem 1rem;
+    border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+    text-align: center;
+    font-family: var(--font-numbers);
+    /* Use number font for data */
+}
+
+/* Zebra Striping */
+.score-table tr:nth-child(even),
+.data-table tr:nth-child(even) {
+    background-color: rgba(0, 0, 0, 0.02);
+}
+
+/* Row hover effect */
+.score-table tr:hover,
+.data-table tr:hover {
+    background-color: rgba(var(--primary), 0.05);
+}
+
+/* Highlight current user */
+.score-table tr.is-me,
+.data-table tr.is-me {
+    background-color: rgba(var(--primary), 0.1);
+    font-weight: 600;
+    border-left: 3px solid var(--primary-color);
+}
+
+/* Specific styling for negative/positive scores if needed */
+.score-positive {
+    color: var(--success);
+    font-weight: 600;
+}
+
+.score-negative {
+    color: var(--danger);
+    font-weight: 600;
+}

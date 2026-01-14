@@ -1,0 +1,427 @@
+/* COMPONENTS/BUTTONS.CSS - Estilos de Botones */
+
+/* --- BOTONES BASE --- */
+/* Los estilos base de button están en base.css */
+
+/* --- BOTONES PRIMARIOS Y SECUNDARIOS --- */
+.btn-primary {
+    background-color: var(--primary);
+    color: white;
+    border: none;
+    padding: 0.75rem 1.5rem;
+    border-radius: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    box-shadow: 0 4px 6px -1px rgba(0, 102, 255, 0.1), 0 2px 4px -1px rgba(0, 102, 255, 0.06);
+}
+
+.btn-primary:hover {
+    opacity: 1;
+    transform: translateY(-2px);
+    box-shadow: 0 10px 15px -1px rgba(0, 102, 255, 0.2), 0 4px 6px -2px rgba(0, 102, 255, 0.1);
+}
+
+.btn-secondary {
+    background: rgba(0, 0, 0, 0.05);
+    color: var(--text);
+    border: 1.5px solid rgba(0, 0, 0, 0.1);
+    padding: 0.75rem 1.5rem;
+    border-radius: 10px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+[data-theme="dark"] .btn-secondary,
+[data-atmosphere="dark"] .btn-secondary {
+    background: rgba(255, 255, 255, 0.06);
+    border-color: rgba(255, 255, 255, 0.12);
+}
+
+.btn-secondary:hover {
+    border-color: rgba(0, 0, 0, 0.2);
+    background: rgba(0, 0, 0, 0.08);
+}
+
+[data-theme="dark"] .btn-secondary:hover,
+[data-atmosphere="dark"] .btn-secondary:hover {
+    border-color: rgba(255, 255, 255, 0.2);
+    background: rgba(255, 255, 255, 0.1);
+}
+
+.btn-danger {
+    background-color: var(--danger);
+    color: white;
+    border-color: var(--danger);
+}
+
+.btn-success {
+    background-color: var(--success);
+    color: #000;
+    border-color: var(--success);
+}
+
+.btn-primary-large {
+    width: 100%;
+    padding: 1.2rem;
+    font-size: 1.2rem;
+    margin-top: 1rem;
+}
+
+.btn-small {
+    padding: 0.4rem 0.8rem;
+    font-size: 0.9em;
+}
+
+/* --- BOTÓN DE ACCIÓN PRINCIPAL (MENÚ) --- */
+.main-action-button {
+    width: 100%;
+    max-width: 500px;
+    margin: 0.5rem auto;
+    /* Reducido de 2rem a 0.5rem */
+    padding: 1.25rem 2.5rem;
+    /* Reducido de 2rem 3rem */
+    background: linear-gradient(135deg, #3b82f6, #2563eb);
+    /* Azul visible */
+    border: none;
+    border-radius: 16px;
+    /* Reducido de 20px */
+    color: #ffffff !important;
+    /* Forzar blanco en todos los temas */
+    /* BLANCO en lugar de negro - ARREGLADO */
+    font-size: 1.4rem;
+    /* Reducido de 1.8rem */
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.75rem;
+    /* Reducido de 1rem */
+    cursor: pointer;
+    box-shadow:
+        0 6px 24px rgba(59, 130, 246, 0.3),
+        0 0 0 2px rgba(255, 255, 255, 0.1),
+        inset 0 1px 0 rgba(255, 255, 255, 0.3);
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    /* Reducido de 1px */
+    position: relative;
+    overflow: hidden;
+}
+
+.main-action-button::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+    transition: left 0.5s;
+}
+
+.main-action-button:hover::before {
+    left: 100%;
+}
+
+.main-action-button:hover {
+    transform: translateY(-3px) scale(1.02);
+    box-shadow:
+        0 12px 40px rgba(0, 0, 0, 0.4),
+        0 0 0 4px rgba(255, 255, 255, 0.2),
+        inset 0 1px 0 rgba(255, 255, 255, 0.4);
+}
+
+.main-action-button:active {
+    transform: translateY(-1px) scale(0.98);
+}
+
+.main-action-icon {
+    font-size: 1.5rem;
+    /* Reducido de 2rem */
+    line-height: 1;
+}
+
+.main-action-text {
+    font-size: 1.4rem;
+    /* Reducido de 1.8rem */
+    font-weight: 700;
+}
+
+.main-action-button-secondary {
+    width: 100%;
+    max-width: 500px;
+    margin: -1rem auto 2rem auto;
+    padding: 1rem 2rem;
+    background: rgba(255, 152, 0, 0.1);
+    border: 2px solid rgba(255, 152, 0, 0.3);
+    border-radius: 16px;
+    color: var(--warning);
+    font-size: 1.2rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: var(--transition);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.75rem;
+    position: relative;
+    overflow: hidden;
+}
+
+.main-action-button-secondary:hover {
+    background: rgba(255, 152, 0, 0.2);
+    border-color: rgba(255, 152, 0, 0.5);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 24px rgba(255, 152, 0, 0.2);
+}
+
+.main-action-button-secondary:active {
+    transform: translateY(0);
+}
+
+/* --- BOTONES DE NAVEGACIÓN (Z-INDEX FIX) --- */
+.back-btn,
+.settings-icon-btn,
+.profile-avatar-btn {
+    position: fixed;
+    top: 1rem;
+    z-index: var(--z-fixed);
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+    transition: var(--transition);
+    background: var(--glass-bg);
+    border: 1px solid var(--glass-border);
+    color: var(--text);
+    backdrop-filter: blur(4px);
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    cursor: pointer;
+}
+
+.back-btn {
+    left: 1rem;
+}
+
+.settings-icon-btn {
+    right: 1rem;
+    font-size: 1.5em;
+    line-height: 1;
+}
+
+.profile-avatar-btn {
+    left: 1rem;
+    font-size: 1.5em;
+    line-height: 1;
+}
+
+.profile-menu-wrapper-right .profile-avatar-btn {
+    left: auto;
+    right: 0;
+}
+
+.setup-back-btn {
+    position: relative !important;
+    top: 0 !important;
+    left: 0 !important;
+    width: 40px !important;
+    height: 40px !important;
+    flex-shrink: 0;
+}
+
+/* --- BOTÓN DE ICONO --- */
+.icon-btn {
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: transparent;
+    border: 1px solid var(--glass-border);
+    border-radius: 50%;
+    cursor: pointer;
+}
+
+/* --- BOTÓN STEPPER (CONTADOR) --- */
+.stepper-btn {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.15);
+    border: 2px solid rgba(255, 255, 255, 0.3);
+    color: var(--text);
+    font-size: 1.5em;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    user-select: none;
+    -webkit-tap-highlight-color: transparent;
+}
+
+.stepper-btn:hover:not(:disabled) {
+    background: rgba(255, 255, 255, 0.25);
+    transform: scale(1.1);
+}
+
+.stepper-btn:active:not(:disabled) {
+    transform: scale(0.95);
+    background: var(--primary);
+    color: #000;
+}
+
+.stepper-btn:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+    background: rgba(255, 255, 255, 0.05);
+}
+
+.stepper-btn.invalid {
+    background-color: rgba(255, 23, 68, 0.2) !important;
+    border-color: var(--danger) !important;
+    color: var(--danger) !important;
+    cursor: not-allowed !important;
+    position: relative;
+}
+
+.stepper-btn.invalid::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%) rotate(45deg);
+    width: 80%;
+    height: 2px;
+    background: var(--danger);
+    border-radius: 1px;
+}
+
+/* --- BOTÓN DE ACCIÓN FIJO --- */
+#bids-ok.btn-action,
+#results-ok.btn-action {
+    position: fixed !important;
+    bottom: 1rem;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 1000;
+    box-shadow: 0 -4px 30px rgba(0, 0, 0, 0.5), 0 0 20px rgba(91, 141, 239, 0.4);
+    margin-top: 0;
+    margin-bottom: 0;
+    max-width: calc(100% - 2rem);
+    width: auto;
+    min-width: 200px;
+    padding: 1rem 2rem;
+}
+
+/* --- BOTONES DE MENÚ SECUNDARIO --- */
+.secondary-menu-btn {
+    min-width: 200px;
+    max-width: 320px;
+    width: auto;
+    margin: 0 auto;
+    padding: 1rem 2rem;
+    background: rgba(255, 255, 255, 0.4);
+    border: 1px solid rgba(255, 255, 255, 0.5);
+    border-radius: 16px;
+    color: var(--text);
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.75rem;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+}
+
+.secondary-menu-btn:hover {
+    background: rgba(255, 255, 255, 0.6);
+    transform: translateY(-3px);
+    box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.08);
+}
+
+.secondary-icon {
+    font-size: 1.5rem;
+    line-height: 1;
+}
+
+/* --- SPINNER --- */
+.spinner-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 1rem;
+    gap: 0.5rem;
+}
+
+.spinner {
+    animation: rotate 2s linear infinite;
+    width: 40px;
+    height: 40px;
+}
+
+.spinner .path {
+    stroke: var(--primary);
+    stroke-linecap: round;
+    animation: dash 1.5s ease-in-out infinite;
+}
+
+@keyframes rotate {
+    100% {
+        transform: rotate(360deg);
+    }
+}
+
+@keyframes dash {
+    0% {
+        stroke-dasharray: 1, 150;
+        stroke-dashoffset: 0;
+    }
+
+    50% {
+        stroke-dasharray: 90, 150;
+        stroke-dashoffset: -35;
+    }
+
+    100% {
+        stroke-dasharray: 90, 150;
+        stroke-dashoffset: -124;
+    }
+}
+
+/* --- BADGES Y TAGS --- */
+.glass-badge {
+    padding: 0.3rem 0.8rem;
+    border-radius: 12px;
+    background: rgba(255, 255, 255, 0.1);
+    border: 1px solid var(--glass-border);
+    font-size: 0.85em;
+}
+
+.dealer-tag {
+    display: inline-block;
+    padding: 0.2rem 0.5rem;
+    background: var(--primary);
+    color: #000;
+    font-size: 0.7em;
+    border-radius: 6px;
+    margin-left: 0.5rem;
+    font-weight: 800;
+}
+
+.edit-round-btn {
+    padding: 0.3rem 0.6rem;
+    font-size: 0.8em;
+    margin-left: 0.5rem;
+    border-radius: 8px;
+}

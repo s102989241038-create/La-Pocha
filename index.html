@@ -1,0 +1,1557 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+        content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <meta name="theme-color" content="#1a1a2e">
+    <meta name="description" content="La Pocha Ultimate Edition - Contador de puntos y gestor de partidas">
+    <title>La Pocha - Edición Definitiva</title>
+
+    <!-- PWA Support -->
+    <!-- PWA Support (Injected by Vite Plugin PWA) -->
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="La Pocha">
+    <link rel="apple-touch-icon" href="assets/icon-192.png">
+
+    <!-- Favicon para evitar error 404 -->
+    <link rel="icon"
+        href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🃏</text></svg>">
+
+    <!-- OPTIMIZACIÓN: Preconnect para recursos externos -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="preconnect" href="https://cdn.jsdelivr.net">
+
+    <!-- Google Fonts - Carga optimizada con display=swap -->
+    <!-- Google Fonts - Professional Typography (Montserrat + Open Sans) -->
+    <link rel="preload" as="style"
+        href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Open+Sans:wght@400;600&display=swap">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Open+Sans:wght@400;600&display=swap"
+        rel="stylesheet">
+
+    <!-- Librerías Externas - CARGA DIFERIDA para no bloquear renderizado inicial -->
+    <!-- Confetti: se carga de forma asíncrona -->
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js" async></script>
+    <!-- Chart.js: se carga de forma diferida (después del HTML) -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js" defer></script>
+
+    <!-- Estilos Modularizados (Orden Importante) -->
+    <link rel="stylesheet" href="css/global.css">
+    <!-- Componentes -->
+    <link rel="stylesheet" href="css/components/panels.css">
+    <link rel="stylesheet" href="css/components/buttons.css">
+    <link rel="stylesheet" href="css/components/cards.css">
+    <link rel="stylesheet" href="css/components/modals.css">
+    <link rel="stylesheet" href="css/components/bids-layout.css">
+    <!-- Pantallas -->
+    <link rel="stylesheet" href="css/screens/menu.css">
+    <link rel="stylesheet" href="css/screens/game.css">
+    <!-- <link rel="stylesheet" href="css/screens/game-optimized.css"> -->
+    <link rel="stylesheet" href="css/screens/profile.css">
+    <link rel="stylesheet" href="css/screens/profile-redesign.css">
+    <link rel="stylesheet" href="css/screens/results.css">
+    <link rel="stylesheet" href="css/screens/screen-overflow.css">
+    <link rel="stylesheet" href="css/screens/ai-mode.css">
+    <!-- Sistema de Momentos y Replay -->
+    <link rel="stylesheet" href="css/moments-replay.css">
+    <!-- Sistema de Compartir y Temporadas -->
+    <link rel="stylesheet" href="css/share-seasons.css">
+    <!-- Layout y Responsive (temporal, se eliminará cuando se complete la migración) -->
+    <link rel="stylesheet" href="css/layout.css">
+    <link rel="stylesheet" href="css/responsive.css">
+    <link rel="stylesheet" href="css/fixes/profile-dropdown-fix.css">
+    <!-- Optimizaciones de Rendimiento (carga última para máxima prioridad) -->
+    <link rel="stylesheet" href="css/performance.css">
+    <!-- Theme Readability Fixes (debe cargar al final para sobrescribir) -->
+    <!-- <link rel="stylesheet" href="css/theme-readability.css"> -->
+
+    <!-- OPTIMIZACIÓN: Script crítico de pre-carga de tema (Evita Flash) -->
+    <!-- OPTIMIZACIÓN: Script crítico de pre-carga de tema (Evita Flash) y Scroll Optimization -->
+    <script src="js/infrastructure/boot.js"></script>
+
+    <!-- OPTIMIZACIÓN: Script crítico de rendimiento -->
+
+</head>
+
+<body data-theme="light" data-atmosphere="casino" class="loading"> <!-- Tema profesional por defecto: Casino limpio -->
+    <!-- APP LOADER (CORTINA DE CARGA) -->
+    <script>
+        window.onerror = function (msg, url, lineNo, columnNo, error) {
+            console.error('Window Error:', msg, url, lineNo, error);
+            // Only show toast if UI is ready, otherwise log invisible
+            // This ensures user knows if scripts die
+        };
+    </script>
+    <div id="app-loader">
+        <div class="loader-content">
+            <div class="loader-logo">La <span>Pocha</span></div>
+            <div class="loader-spinner"></div>
+        </div>
+    </div>
+
+    <!-- FONDO DINÁMICO (AURORA GLASS) -->
+    <div id="aurora-container">
+        <div class="blob blob-1"></div>
+        <div class="blob blob-2"></div>
+        <div class="blob blob-3"></div>
+    </div>
+
+    <!-- Contenedor para Notificaciones Toast (Feedback no intrusivo) -->
+    <div id="toast-container" class="toast-container"></div>
+
+    <canvas id="confetti-canvas"
+        style="position: fixed; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none; z-index: 1000;"></canvas>
+
+    <div class="game-version">v6.1 Definitiva</div>
+
+    <!-- Barra de navegación móvil inferior (solo visible en móviles) -->
+    <nav class="mobile-bottom-nav" id="mobile-bottom-nav">
+        <button class="mobile-nav-item" id="mobile-nav-menu" data-target="menu">
+            <span class="nav-icon">🏠</span>
+            <span>Menú</span>
+        </button>
+        <button class="mobile-nav-item" id="mobile-nav-history" data-target="history-menu">
+            <span class="nav-icon">📜</span>
+            <span>Historial</span>
+        </button>
+        <button class="mobile-nav-item" id="mobile-nav-profile" data-target="profile-menu">
+            <span class="nav-icon">👤</span>
+            <span>Perfil</span>
+        </button>
+        <button class="mobile-nav-item" id="mobile-nav-stats" data-target="global-stats-menu">
+            <span class="nav-icon">📊</span>
+            <span>Stats</span>
+        </button>
+    </nav>
+
+    <div class="header-section fade-in">
+        <div class="logo">La <span>Pocha</span></div>
+        <p class="subtitle" data-translate="app_subtitle">El contador definitivo para tus partidas</p>
+        <!-- Botón de perfil a la derecha -->
+        <div class="profile-menu-wrapper profile-menu-wrapper-right">
+            <button id="profile-avatar-btn" class="profile-avatar-btn" aria-label="Mi Perfil" title="Mi Perfil"
+                data-action="toggle-profile-menu">
+                <div id="profile-avatar-icon-small" class="profile-avatar-icon-small">
+                    <svg viewBox="0 0 24 24" fill="currentColor" class="user-icon-svg">
+                        <path
+                            d="M12 12c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm0 2c-3.33 0-10 1.67-10 5v2h20v-2c0-3.33-6.67-5-10-5z" />
+                    </svg>
+                </div>
+                <div id="profile-avatar-badge" class="profile-avatar-badge hidden"></div>
+            </button>
+
+            <!-- RECREACIÓN DEL MENÚ DESDE CERO -->
+            <div id="profile-dropdown-menu" class="profile-dropdown-menu hidden">
+                <div class="profile-dropdown-header">
+                    <div id="profile-dropdown-avatar" class="profile-dropdown-avatar">
+                        <svg viewBox="0 0 24 24" fill="currentColor" class="user-icon-svg">
+                            <path
+                                d="M12 12c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm0 2c-3.33 0-10 1.67-10 5v2h20v-2c0-3.33-6.67-5-10-5z" />
+                        </svg>
+                    </div>
+                    <div class="profile-dropdown-info">
+                        <div id="profile-dropdown-name" class="profile-dropdown-name">Invitado</div>
+                        <div id="profile-dropdown-status" class="profile-dropdown-status">Modo invitado</div>
+                    </div>
+                </div>
+                <div class="profile-dropdown-list">
+                    <button class="menu-item-btn" id="btn-profile-view" data-action="view-profile">
+                        <span class="m-icon">👤</span>
+                        <span class="m-text">Perfil</span>
+                        <span class="m-arrow">→</span>
+                    </button>
+                    <button class="menu-item-btn" id="btn-history" data-action="view-history">
+                        <span class="m-icon">📜</span>
+                        <span class="m-text">Historial</span>
+                        <span class="m-arrow">→</span>
+                    </button>
+                    <button class="menu-item-btn" id="btn-settings" data-action="view-settings">
+                        <span class="m-icon">⚙️</span>
+                        <span class="m-text">Ajustes</span>
+                        <span class="m-arrow">→</span>
+                    </button>
+                    <button class="menu-item-btn" id="btn-achievements" data-action="view-achievements">
+                        <span class="m-icon">🏆</span>
+                        <span class="m-text">Logros</span>
+                        <span class="m-arrow">→</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Pantalla de Bienvenida/Login -->
+    <section id="welcome-screen" class="screen hidden-init">
+        <!-- Selector de tema en la esquina superior -->
+        <div class="theme-selector-welcome">
+            <button id="theme-toggle-btn" class="theme-toggle-btn" title="Cambiar tema">
+                <span class="theme-icon">🌙</span>
+            </button>
+            <select id="atmosphere-selector-welcome" class="atmosphere-selector-welcome" title="Seleccionar atmósfera">
+                <option value="casino" selected>Casino (Recomendado)</option>
+                <option value="light">Claro</option>
+                <option value="dark">Oscuro</option>
+
+                <option value="cyberpunk" class="user-pro-only">Cyberpunk 👑</option>
+            </select>
+        </div>
+
+        <div class="welcome-container">
+            <!-- Logo y título -->
+            <div class="welcome-header">
+                <div class="welcome-logo-wrapper">
+                    <div class="welcome-icon">🃏</div>
+                    <div class="logo-large">La <span>Pocha</span></div>
+                </div>
+                <p class="welcome-tagline">Gestión profesional de partidas</p>
+                <p class="welcome-subtagline">El contador definitivo con análisis avanzado</p>
+            </div>
+
+            <!-- Card principal de autenticación -->
+            <div id="welcome-auth-card" class="welcome-card glass-panel-enhanced">
+                <div class="welcome-card-header">
+                    <h2 class="welcome-title" id="auth-title">Iniciar Sesión</h2>
+                    <p class="welcome-description" id="auth-description">Accede a tu cuenta para sincronizar tus
+                        partidas</p>
+                </div>
+
+                <!-- Sección Login/Registro -->
+                <div id="auth-section" class="auth-section">
+                    <!-- Formulario Login -->
+                    <div id="login-form" class="auth-form active">
+                        <div class="auth-input-group">
+                            <label for="welcome-login-email" class="input-label">
+                                <span class="input-icon">✉️</span>
+                                Email
+                            </label>
+                            <div class="input-wrapper">
+                                <input type="email" id="welcome-login-email" class="auth-input"
+                                    placeholder="tu@email.com" autocomplete="email">
+                            </div>
+                        </div>
+                        <div class="auth-input-group">
+                            <label for="welcome-login-password" class="input-label">
+                                <span class="input-icon">🔒</span>
+                                Contraseña
+                            </label>
+                            <div class="input-wrapper">
+                                <input type="password" id="welcome-login-password" class="auth-input"
+                                    placeholder="••••••••" autocomplete="current-password">
+                            </div>
+                        </div>
+                        <p id="welcome-auth-error" class="auth-error hidden"></p>
+                        <button id="welcome-login-btn" class="auth-btn-primary" data-action="login">
+                            <span>INICIAR SESIÓN</span>
+                            <span class="btn-arrow">→</span>
+                        </button>
+                    </div>
+
+                    <!-- Formulario Registro -->
+                    <div id="register-form" class="auth-form">
+                        <div class="auth-input-group">
+                            <label for="welcome-register-email" class="input-label">
+                                <span class="input-icon">✉️</span>
+                                Email
+                            </label>
+                            <div class="input-wrapper">
+                                <input type="email" id="welcome-register-email" class="auth-input"
+                                    placeholder="tu@email.com" autocomplete="email">
+                            </div>
+                        </div>
+                        <div class="auth-input-group">
+                            <label for="welcome-register-password" class="input-label">
+                                <span class="input-icon">🔒</span>
+                                Contraseña
+                            </label>
+                            <div class="input-wrapper">
+                                <input type="password" id="welcome-register-password" class="auth-input"
+                                    placeholder="Mínimo 6 caracteres" autocomplete="new-password">
+                            </div>
+                        </div>
+                        <p id="welcome-register-error" class="auth-error hidden"></p>
+                        <button id="welcome-register-btn" class="auth-btn-primary">
+                            <span>CREAR CUENTA</span>
+                            <span class="btn-arrow">→</span>
+                        </button>
+                    </div>
+
+                    <!-- Footer de alternancia Login/Registro -->
+                    <div class="auth-toggle-footer">
+                        <p id="auth-toggle-text" class="auth-toggle-prompt">
+                            ¿No tienes cuenta? <a href="#" id="auth-toggle-link" class="auth-toggle-link">Regístrate</a>
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Divider mejorado -->
+                <div class="auth-divider">
+                    <div class="divider-line"></div>
+                    <span class="divider-text">o</span>
+                    <div class="divider-line"></div>
+                </div>
+
+                <!-- Botón Modo Invitado mejorado -->
+                <div class="guest-section">
+                    <button id="guest-mode-btn" type="button" class="auth-btn-guest" data-action="guest-login">
+                        <span class="guest-icon">🎮</span>
+                        <span>Continuar como Invitado</span>
+                    </button>
+                    <p class="guest-warning">
+                        <span class="warning-icon">ℹ️</span>
+                        Las partidas solo se guardarán en este dispositivo
+                    </p>
+                </div>
+            </div>
+
+            <!-- Usuario ya autenticado mejorado -->
+            <div id="welcome-logged-in" class="welcome-card glass-panel-enhanced hidden">
+                <div class="logged-in-header">
+                    <div class="logged-in-icon">👋</div>
+                    <h2 class="welcome-title">¡Bienvenido de nuevo!</h2>
+                </div>
+                <div class="user-info-box">
+                    <span class="user-label">Sesión iniciada como:</span>
+                    <p class="welcome-user-email" id="welcome-user-email"></p>
+                </div>
+                <div class="logged-in-actions">
+                    <button id="continue-logged-in-btn" class="auth-btn-primary">
+                        <span>CONTINUAR</span>
+                        <span class="btn-arrow">→</span>
+                    </button>
+                    <button id="logout-from-welcome-btn" class="auth-btn-secondary">
+                        CERRAR SESIÓN
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Menú principal -->
+    <section id="menu" class="screen hidden-init">
+        <!-- Botón protagonista: Contextual según estado -->
+        <button id="start-game-main-btn" data-action="main-start" class="main-action-button">
+            <span class="main-action-icon">▶</span>
+            <span class="main-action-text">Iniciar partida</span>
+        </button>
+
+        <!-- Botón Reiniciar (solo si hay partida en curso) -->
+        <button id="restart-game-main-btn" data-action="main-restart" class="main-action-button-secondary hidden">
+            <span class="main-action-icon">🔄</span>
+            <span class="main-action-text">Reiniciar</span>
+        </button>
+
+        <!-- Botón Nueva Partida (Reset completo) -->
+        <button id="new-game-reset-btn" data-action="reset-game" class="main-action-button-secondary"
+            style="margin-top: 0.5rem;">
+            <span class="main-action-icon">🆕</span>
+            <span class="main-action-text">Nueva Partida</span>
+        </button>
+
+        <!-- Resumen rápido de última partida -->
+        <div id="quick-summary" class="quick-summary glass-panel hidden">
+            <div class="quick-summary-header">
+                <span class="quick-summary-label">Última partida</span>
+            </div>
+            <div class="quick-summary-content" id="quick-summary-content">
+                <!-- Se llenará dinámicamente -->
+            </div>
+        </div>
+
+        <!-- Opciones secundarias -->
+        <div class="secondary-menu-options">
+            <button id="history-card" class="secondary-menu-btn" data-action="view-history">
+                <span class="secondary-icon">📜</span>
+                <span class="secondary-text">Historial</span>
+                <span id="ongoing-game-indicator" class="ongoing-indicator hidden">▶️</span>
+            </button>
+        </div>
+    </section>
+
+    <!-- Submenú Nueva Partida -->
+    <div id="new-game-submenu" class="submenu new-game-screen">
+        <div class="stack">
+            <button class="back-btn" aria-label="Volver" data-action="go-back">
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
+                    stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <line x1="19" y1="12" x2="5" y2="12"></line>
+                    <polyline points="12 19 5 12 12 5"></polyline>
+                </svg>
+            </button>
+            <h2><span data-translate="new_game_title"></span></h2>
+            <div id="normal-game-btn" class="menu-card glass-panel" data-action="setup-game" data-mode="normal"
+                role="button" tabindex="0">
+                <div class="icon">🃏</div>
+                <div class="text-content">
+                    <h3 data-translate="normal_game_title">Partida Normal</h3>
+                    <p data-translate="normal_game_desc">Juega subiendo o bajando cartas.</p>
+                </div>
+                <div class="info-icon" data-mode="normal">i</div>
+            </div>
+            <div id="rapid-game-btn" class="menu-card glass-panel" data-action="setup-game" data-mode="rapid"
+                role="button" tabindex="0">
+                <div class="icon">⚡</div>
+                <div class="text-content">
+                    <h3 data-translate="rapid_game_title">Pocha Rápida</h3>
+                    <p data-translate="rapid_game_desc">Partidas rápidas, siempre al máximo de cartas.</p>
+                </div>
+                <div class="info-icon" data-mode="rapid">i</div>
+            </div>
+            <div id="ai-mode-btn" class="menu-card glass-panel" data-action="open-ai-mode" role="button" tabindex="0">
+                <div class="icon">🤖</div>
+                <div class="text-content">
+                    <h3 data-translate="ai_mode_title">Modo IA</h3>
+                    <p data-translate="ai_mode_desc">Juega contra la inteligencia artificial.</p>
+                </div>
+                <div class="info-icon" data-mode="ai">i</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Submenú Registro -->
+    <div id="registry-submenu" class="submenu">
+        <div class="stack">
+            <button class="back-btn" aria-label="Volver" data-action="go-back">
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
+                    stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <line x1="19" y1="12" x2="5" y2="12"></line>
+                    <polyline points="12 19 5 12 12 5"></polyline>
+                </svg>
+            </button>
+            <h2><span data-translate="registry_title"></span></h2>
+            <div id="history-btn" class="menu-card glass-panel">
+                <div class="icon">📜</div>
+                <div class="text-content">
+                    <h3 data-translate="game_history">Historial</h3>
+                    <p data-translate="history_desc">Revisa tus partidas.</p>
+                </div>
+            </div>
+            <div id="global-stats-btn" class="menu-card glass-panel">
+                <div class="icon">🏆</div>
+                <div class="text-content">
+                    <h3 data-translate="global_stats">Ranking Global</h3>
+                    <p data-translate="stats_desc">¿Quién es el mejor?</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Submenú Pocha Rápida -->
+    <div id="rapid-type-submenu" class="submenu">
+        <div class="stack">
+            <button class="back-btn" data-target="new-game-submenu" aria-label="Volver" data-action="go-back">
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
+                    stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <line x1="19" y1="12" x2="5" y2="12"></line>
+                    <polyline points="12 19 5 12 12 5"></polyline>
+                </svg>
+            </button>
+            <h2><span data-translate="rapid_game"></span></h2>
+            <div id="rapid-normal" class="menu-card glass-panel">
+                <div class="icon">⚡</div>
+                <div class="text-content">
+                    <h3 data-translate="rapid_normal_title">Rápida Normal</h3>
+                    <p data-translate="rapid_normal_desc">Apuestas clásicas.</p>
+                </div>
+                <div class="info-icon" data-mode="rapid-normal">i</div>
+            </div>
+            <div id="rapid-auction" class="menu-card glass-panel user-pro-only">
+                <div class="icon">💰</div>
+                <div class="text-content">
+                    <h3 data-translate="rapid_auction_title">Rápida Subasta</h3>
+                    <p data-translate="rapid_auction_desc">Pujar por el palo.</p>
+                    <div class="unlock-badge">👑 Modo Pro</div>
+                </div>
+                <div class="info-icon" data-mode="rapid-auction">i</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Submenú Modo IA -->
+    <div id="ai-mode-submenu" class="submenu">
+        <div class="stack">
+            <button class="back-btn" data-target="new-game-submenu" aria-label="Volver" data-action="go-back">
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
+                    stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <line x1="19" y1="12" x2="5" y2="12"></line>
+                    <polyline points="12 19 5 12 12 5"></polyline>
+                </svg>
+            </button>
+            <h2>🤖 <span data-translate="ai_mode_title">Modo IA</span></h2>
+            <p class="submenu-desc" style="opacity: 0.8; font-size: 0.95rem; margin-bottom: 1rem;"
+                data-translate="ai_mode_submenu_desc">
+                Elige el tipo de partida contra la IA
+            </p>
+
+            <div id="ai-normal-btn" class="menu-card glass-panel" data-action="setup-ai-game" data-mode="normal"
+                role="button" tabindex="0">
+                <div class="icon">🃏</div>
+                <div class="text-content">
+                    <h3 data-translate="ai_normal_title">Normal vs IA</h3>
+                    <p data-translate="ai_normal_desc">Partida clásica contra bots inteligentes.</p>
+                </div>
+            </div>
+
+            <div id="ai-rapid-btn" class="menu-card glass-panel" data-action="setup-ai-game" data-mode="rapid"
+                role="button" tabindex="0">
+                <div class="icon">⚡</div>
+                <div class="text-content">
+                    <h3 data-translate="ai_rapid_title">Rápida vs IA</h3>
+                    <p data-translate="ai_rapid_desc">Partida rápida contra bots inteligentes.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Configuración de la partida -->
+    <!-- PROPÓSITO: Modifica Partida (configura antes de empezar) -->
+    <section id="setup" class="screen">
+        <!-- Botón volver en posición fija -->
+        <button class="back-btn" id="back-setup" data-translate-aria="back_aria" data-action="go-back">
+            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none"
+                stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <line x1="19" y1="12" x2="5" y2="12"></line>
+                <polyline points="12 19 5 12 12 5"></polyline>
+            </svg>
+        </button>
+        <div class="stack glass-panel p-4">
+            <div class="setup-header"
+                style="display: flex; align-items: center; justify-content: center; margin-bottom: 1.5rem; padding-bottom: 1rem;">
+                <h2 style="margin: 0; font-size: 1.5rem;">Configuración</h2>
+            </div>
+            <div id="mode-selector" class="hidden">
+                <label data-translate="mode">Modo:</label>
+                <select id="direction">
+                    <option value="up" data-translate="mode_up">Subida (1-máx)</option>
+                    <option value="down" data-translate="mode_down">Bajada (máx-1)</option>
+                </select>
+            </div>
+            <label data-translate="players">Jugadores:</label>
+
+            <!-- Botón Organizar Mesa -->
+            <div class="row" style="margin-bottom: 1rem;">
+                <button id="organize-table-btn" class="btn-small glass-btn" style="width: 100%;"
+                    data-action="organize-table">
+                    🎯 Organizar Mesa
+                </button>
+            </div>
+
+            <div class="player-inputs" id="player-inputs"></div>
+            <button class="add-player" id="add-player" data-translate="add_player" data-action="add-player">➕ Añadir
+                jugador</button>
+            <!-- Sección Baraja -->
+            <div class="deck-section"
+                style="margin-top: 1.5rem; padding: 1rem; background: rgba(255,255,255,0.05); border-radius: 12px; border: 1px solid rgba(255,255,255,0.1);">
+                <div class="row" style="align-items: center; gap: 1rem;">
+                    <label for="deck" data-translate="deck"
+                        style="font-weight: 600; font-size: 1.1rem; margin: 0; white-space: nowrap;">Baraja:</label>
+
+                    <!-- Modo visualización -->
+                    <div id="deck-display" style="display: flex; align-items: center; gap: 0.5rem; margin-left: auto;">
+                        <select id="deck" style="min-width: 120px;"></select>
+                        <button id="edit-deck-btn" class="icon-btn" aria-label="Editar tamaño baraja personal"
+                            style="width: 36px; height: 36px; border-radius: 50%; display: flex; align-items: center; justify-content: center;">✏️</button>
+                    </div>
+
+                    <!-- Modo edición -->
+                    <div id="deck-edit" class="hidden"
+                        style="display: flex; align-items: center; gap: 0.5rem; margin-left: auto;">
+                        <div class="deck-stepper"
+                            style="display: flex; align-items: center; padding: 3px; border-radius: 10px; background: rgba(255,255,255,0.15); border: 1px solid rgba(255,255,255,0.3); gap: 2px;">
+                            <button id="deck-minus-btn"
+                                style="width: 34px; height: 34px; border-radius: 6px; border: none; background: var(--primary, #c9a227); color: #fff; font-size: 1.4rem; font-weight: 700; display: flex; align-items: center; justify-content: center; cursor: pointer; transition: all 0.2s; padding: 0;">−</button>
+                            <div
+                                style="background: #ffffff; border-radius: 6px; padding: 4px 6px; display: flex; align-items: center; justify-content: center; min-width: 45px;">
+                                <input type="number" id="custom-deck-input"
+                                    style="width: 40px; text-align: center; border: none; background: transparent; color: #222; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; font-size: 16px; font-weight: 700; -moz-appearance: textfield; appearance: textfield; outline: none; padding: 0; margin: 0;">
+                            </div>
+                            <button id="deck-plus-btn"
+                                style="width: 34px; height: 34px; border-radius: 6px; border: none; background: var(--primary, #c9a227); color: #fff; font-size: 1.4rem; font-weight: 700; display: flex; align-items: center; justify-content: center; cursor: pointer; transition: all 0.2s; padding: 0;">+</button>
+                        </div>
+                        <button id="save-deck-btn"
+                            style="width: 34px; height: 34px; border-radius: 8px; border: none; background: #22c55e; color: #fff; font-size: 1.2rem; font-weight: 700; display: flex; align-items: center; justify-content: center; box-shadow: 0 2px 6px rgba(34,197,94,0.3); cursor: pointer; transition: all 0.2s; padding: 0;">✓</button>
+                    </div>
+                </div>
+
+                <!-- Info de cartas por ronda -->
+                <div id="deck-info" class="deck-info" style="margin-top: 0.75rem; font-size: 0.95rem; opacity: 0.9;">
+                </div>
+            </div>
+
+            <!-- Libro de Recetas (Reglas de la Casa) -->
+            <div id="house-rules-container"></div>
+
+            <!-- Configuración de Bots (Colapsable) -->
+            <details class="bot-config-accordion glass-panel p-4 mt-4" style="border: 1px solid var(--glass-border);">
+                <summary
+                    style="cursor: pointer; display: flex; align-items: center; gap: 0.5rem; font-size: 1.1rem; font-weight: 600; color: var(--primary); list-style: none;">
+                    <span style="transition: transform 0.2s;">▶</span>
+                    🤖 Modo IA
+                    <span style="font-size: 0.8rem; opacity: 0.6; margin-left: auto;">(Opcional)</span>
+                </summary>
+                <div style="margin-top: 1rem; padding-top: 1rem; border-top: 1px solid rgba(255,255,255,0.1);">
+                    <p style="font-size: 0.9rem; opacity: 0.8; margin-bottom: 1rem;">
+                        Añade bots para jugar contra la IA. Cada bot tiene su personalidad y dificultad.
+                    </p>
+                    <div id="bot-config-container">
+                        <!-- Se rellenará dinámicamente con los jugadores -->
+                    </div>
+                    <div style="margin-top: 1rem; padding-top: 1rem; border-top: 1px solid rgba(255,255,255,0.1);">
+                        <label style="display: flex; align-items: center; gap: 0.5rem; margin-bottom: 0.5rem;">
+                            <input type="checkbox" id="enable-bots-toggle"
+                                style="width: 18px; height: 18px; cursor: pointer;">
+                            <span>Habilitar bots en esta partida</span>
+                        </label>
+                    </div>
+                </div>
+            </details>
+
+            <!-- Configuración de Puntuación (Colapsable, cerrado por defecto) -->
+            <details class="scoring-rules-accordion glass-panel p-4 mt-4"
+                style="border: 1px solid var(--glass-border);">
+                <summary
+                    style="cursor: pointer; display: flex; align-items: center; gap: 0.5rem; font-size: 1.1rem; font-weight: 600; color: var(--primary); list-style: none;">
+                    <span style="transition: transform 0.2s;">▶</span>
+                    ⚙️ Reglas de Puntuación
+                    <span style="font-size: 0.8rem; opacity: 0.6; margin-left: auto;">(Opcionales)</span>
+                </summary>
+                <div style="margin-top: 1rem; padding-top: 1rem; border-top: 1px solid rgba(255,255,255,0.1);">
+                    <p style="font-size: 0.9rem; opacity: 0.8; margin-bottom: 1rem;">Personaliza cómo se calculan los
+                        puntos en esta partida</p>
+                    <div class="setting-row" style="margin-bottom: 0.75rem;">
+                        <label data-translate="points_hit" style="flex: 1;">Puntos por acierto:</label>
+                        <div style="display: flex; align-items: center; gap: 0.5rem;">
+                            <button class="btn-num" id="hit-base-minus" style="width: 36px; height: 36px;">−</button>
+                            <input type="number" id="hit-base" value="10" class="glass-input-num"
+                                style="width: 80px; text-align: center;">
+                            <button class="btn-num" id="hit-base-plus" style="width: 36px; height: 36px;">+</button>
+                        </div>
+                    </div>
+                    <div class="setting-row" style="margin-bottom: 0.75rem;">
+                        <label data-translate="points_trick_hit" style="flex: 1;">Puntos por baza (acierto):</label>
+                        <div style="display: flex; align-items: center; gap: 0.5rem;">
+                            <button class="btn-num" id="hit-trick-minus" style="width: 36px; height: 36px;">−</button>
+                            <input type="number" id="hit-trick" value="5" class="glass-input-num"
+                                style="width: 80px; text-align: center;">
+                            <button class="btn-num" id="hit-trick-plus" style="width: 36px; height: 36px;">+</button>
+                        </div>
+                    </div>
+                    <div class="setting-row">
+                        <label data-translate="points_trick_miss" style="flex: 1;">Puntos por baza (fallo):</label>
+                        <div style="display: flex; align-items: center; gap: 0.5rem;">
+                            <button class="btn-num" id="miss-trick-minus" style="width: 36px; height: 36px;">−</button>
+                            <input type="number" id="miss-trick" value="-5" class="glass-input-num"
+                                style="width: 80px; text-align: center;">
+                            <button class="btn-num" id="miss-trick-plus" style="width: 36px; height: 36px;">+</button>
+                        </div>
+                    </div>
+                </div>
+            </details>
+
+            <button id="start" data-action="start-game" class="primary-button" disabled>EMPEZAR PARTIDA</button>
+        </div>
+    </section>
+
+    <!-- Juego principal -->
+    <!-- PROPÓSITO: Muestra y Modifica Partida en curso (editable) -->
+    <section id="game" class="screen">
+        <button class="back-btn" id="back-game" data-translate-aria="undo_aria" data-action="go-back">
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
+                stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <line x1="19" y1="12" x2="5" y2="12"></line>
+                <polyline points="12 19 5 12 12 5"></polyline>
+            </svg>
+        </button>
+        <button class="back-btn" id="exit-to-menu-btn" style="right: 1rem; left: auto;" data-action="exit-menu"
+            data-translate-aria="back_to_menu_aria">
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
+                stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
+                <polyline points="9 22 9 12 15 12 15 22"></polyline>
+            </svg>
+        </button>
+
+        <div class="stack">
+            <h2 id="title"></h2>
+            <div id="mode-indicator" class="mode-indicator glass-badge"></div>
+
+            <!-- El Oráculo: Mini-gráfico de tendencia -->
+            <div id="oracle-container" class="oracle-container glass-panel hidden">
+                <div class="oracle-content">
+                    <div class="oracle-text">
+                        <span id="oracle-message" class="oracle-message"></span>
+                    </div>
+                    <div class="oracle-chart-wrapper">
+                        <canvas id="oracle-chart"></canvas>
+                    </div>
+                </div>
+            </div>
+
+            <div class="row centered-row">
+                <button id="change-deck-ingame-btn" class="btn-small glass-btn">✏️ <span
+                        data-translate="edit_deck">Editar Baraja</span></button>
+                <button id="reorder-players-btn" class="btn-small glass-btn">🔄 Ordenar Jugadores</button>
+            </div>
+
+            <div class="row centered-row gap-4">
+                <div class="timer-display glass-badge" id="game-timer-display"></div>
+                <button id="pause-timer-btn" class="btn-icon-only">⏸️</button>
+            </div>
+
+            <!-- AI Mode Containers -->
+            <div id="ai-bidding-status" class="status-bar hidden"></div>
+            <div id="trick-area" class="hidden"></div>
+            <div id="player-hand-area" class="hidden">
+                <h3>Tu Mano</h3>
+                <div id="player-hand"></div>
+            </div>
+            <div id="human-bid-area" class="hidden">
+                <h3>Realiza tu Apuesta</h3>
+                <div id="bid-hand-display"></div>
+                <div id="bid-options" class="bids-grid"></div>
+            </div>
+
+            <!-- Zona de Acción (Glassmorphism aplicado) -->
+            <div id="bids" class="hidden stack">
+                <div class="bid-counter glass-panel-highlight"></div>
+                <!-- Layout Grid (Insertado dinámicamente por JS) -->
+                <div id="dealer-bid-warning" class="hidden warning-box"></div>
+                <!-- Selector Oros x2 (oculto, sincronizado con el del header) -->
+                <label class="glass-checkbox mt-4 hidden"><input type="checkbox" id="oro"> <span
+                        data-translate="golds_x2">Oros ×2</span></label>
+                <!-- Botón continuar movido al layout dinámico -->
+            </div>
+
+            <div id="auction-bids" class="hidden stack"></div>
+            <div id="auction-suit" class="hidden stack"></div>
+            <div id="auction-final-bids" class="hidden stack"></div>
+            <div id="results" class="hidden stack"></div>
+
+            <!-- Tabla Historial -->
+            <div class="table-container glass-panel">
+                <div id="history"></div>
+            </div>
+
+            <!-- Gráfica -->
+            <div class="chart-container glass-panel" id="score-chart-container">
+                <div class="chart-header">
+                    <h3 data-translate="score_evolution">Evolución</h3>
+                </div>
+                <div class="chart-controls">
+                    <label><span data-translate="show_last">Mostrar:</span>
+                        <select id="rounds-selector">
+                            <option value="5">5 rondas</option>
+                            <option value="10">10 rondas</option>
+                            <option value="15">15 rondas</option>
+                            <option value="0" selected>Todas</option>
+                        </select>
+                    </label>
+                </div>
+                <canvas id="score-chart"></canvas>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pantalla de Resultados Finales -->
+    <!-- PROPÓSITO: Muestra Partida finalizada - Solo lectura -->
+    <section id="final-results" class="screen">
+        <!-- BOTÓN MENÚ FIJO (ARRIBA DERECHA) - Estilo igual al del juego -->
+        <button id="final-results-menu-btn" class="back-btn" data-action="go-back"
+            data-translate-aria="back_to_menu_aria" title="Menú Principal">
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
+                stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
+                <polyline points="9 22 9 12 15 12 15 22"></polyline>
+            </svg>
+        </button>
+
+        <!-- BOTÓN REPETIR PARTIDA (ARRIBA IZQUIERDA) -->
+        <button id="final-results-new-game-float" class="back-btn" title="Repetir Partida" data-action="go-back">
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
+                stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="23 4 23 10 17 10"></polyline>
+                <polyline points="1 20 1 14 7 14"></polyline>
+                <path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"></path>
+            </svg>
+        </button>
+
+        <!-- HEADER (Se oculta al hacer scroll) -->
+        <div class="final-results-header">
+            <h2 id="final-results-title" class="neon-title">RESULTADOS FINALES</h2>
+        </div>
+
+        <!-- CONTENIDO PRINCIPAL (SCROLLABLE) -->
+        <div class="final-results-main-content">
+            <!-- FONDO CON GRADIENTE RADIAL PARA PROFUNDIDAD -->
+            <div class="final-results-background-glow"></div>
+
+            <!-- SECCIÓN 1: PODIO (Hero Section) -->
+            <section class="final-section final-section-podium">
+                <div class="podium-container">
+                    <!-- 2º Lugar (Izquierda) -->
+                    <div class="podium-slot podium-second" id="podium-second">
+                        <!-- Se inyectará desde JS -->
+                    </div>
+
+                    <!-- 1º Lugar (Centro - Ganador) -->
+                    <div class="podium-slot podium-winner" id="podium-winner">
+                        <!-- Se inyectará desde JS -->
+                    </div>
+
+                    <!-- 3º Lugar (Derecha) -->
+                    <div class="podium-slot podium-third" id="podium-third">
+                        <!-- Se inyectará desde JS -->
+                    </div>
+                </div>
+
+                <!-- Resto de jugadores (Menciones Honoríficas) -->
+                <div class="podium-honorable-mentions" id="podium-honorable-mentions">
+                    <!-- Se inyectará desde JS -->
+                </div>
+            </section>
+
+            <!-- SECCIÓN 2: DASHBOARD BENTO GRID (Estadísticas) -->
+            <section class="final-section final-section-bento">
+                <h2 class="bento-section-title">📊 Crónica de la Partida</h2>
+                <div class="bento-grid" id="bento-stats-grid">
+                    <!-- Los widgets se inyectarán aquí desde JS -->
+                </div>
+            </section>
+
+            <!-- SECCIÓN 3: CARTAS COMPLETAS (Detalles) -->
+            <section class="final-section final-section-cards">
+                <div class="final-results-cards-container">
+                    <div id="player-profiles-grid" class="ultimate-team-grid">
+                        <!-- Las cartas completas se inyectarán aquí desde JS -->
+                    </div>
+                </div>
+            </section>
+
+            <!-- SECCIÓN 3.5: ESTADÍSTICAS EN GRID (Recuperadas) -->
+            <section class="final-section final-section-stats">
+                <h2 class="final-section-title">📊 Estadísticas de la Partida</h2>
+                <div id="final-stats-grid" class="stats-grid">
+                    <!-- Las estadísticas se inyectarán aquí desde JS -->
+                </div>
+            </section>
+
+            <!-- SECCIÓN 4: CLASIFICACIÓN Y ANÁLISIS -->
+            <section class="final-section final-section-tables">
+                <div id="editorial-summary-container" class="editorial-summary-container"></div>
+                <div id="final-ranking-table" class="final-ranking-container"></div>
+                <div id="final-stats-table" class="final-stats-container"></div>
+            </section>
+
+            <!-- SECCIÓN 5: GRÁFICO Y ANÁLISIS -->
+            <section class="final-section final-section-charts">
+                <div class="chart-container" id="final-chart-container">
+                    <canvas id="final-chart"></canvas>
+                    <!-- Botón VER REPLAY solo visible aquí -->
+                    <div id="cinema-mode-btn-container" class="cinema-btn-container"></div>
+                </div>
+            </section>
+
+            <!-- SECCIÓN 6: HISTORIAL Y NÉMESIS -->
+            <section class="final-section final-section-history">
+                <div id="final-history-content"></div>
+                <div id="nemesis-container"></div>
+            </section>
+        </div>
+
+        <!-- FOOTER (LEYENDA DE ANÁLISIS) -->
+        <div class="action-bar">
+            <div class="stats-legend"></div>
+        </div>
+    </section>
+
+    <!-- Menú de historial -->
+    <!-- PROPÓSITO: Muestra Historial (partidas finalizadas) - Solo lectura -->
+    <section id="history-menu" class="screen">
+        <button class="back-btn" id="back-history" data-action="go-back">
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
+                stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <line x1="19" y1="12" x2="5" y2="12"></line>
+                <polyline points="12 19 5 12 12 5"></polyline>
+            </svg>
+        </button>
+        <div class="stack">
+            <h2>📜 Historial</h2>
+
+            <!-- Resumen rápido -->
+            <div id="history-quick-stats" class="history-quick-stats glass-panel">
+                <div class="quick-stat-item">
+                    <div class="quick-stat-value" id="history-total-games">-</div>
+                    <div class="quick-stat-label">Partidas totales</div>
+                </div>
+                <div class="quick-stat-item">
+                    <div class="quick-stat-value" id="history-wins">-</div>
+                    <div class="quick-stat-label">Victorias</div>
+                </div>
+                <div class="quick-stat-item">
+                    <div class="quick-stat-value" id="history-in-progress">-</div>
+                    <div class="quick-stat-label">En curso</div>
+                </div>
+            </div>
+
+            <!-- Acceso rápido a estadísticas -->
+            <button id="history-view-stats-btn" class="history-stats-button glass-panel">
+                <span class="history-stats-icon">📊</span>
+                <div class="history-stats-content">
+                    <div class="history-stats-title">Ver Análisis Detallado</div>
+                    <div class="history-stats-subtitle">Ranking, métricas y análisis completo</div>
+                </div>
+                <span class="history-stats-arrow">→</span>
+            </button>
+
+            <!-- Lista de últimas partidas -->
+            <div class="history-section-header">
+                <h3>Últimas Partidas</h3>
+            </div>
+            <div id="history-list" class="history-list-container"></div>
+        </div>
+    </section>
+
+    <!-- Pantalla de Sistema (Reglas y Ajustes unificados) -->
+    <section id="rules-menu" class="screen screen-narrow">
+        <button class="back-btn" id="back-rules" data-action="go-back">
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
+                stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <line x1="19" y1="12" x2="5" y2="12"></line>
+                <polyline points="12 19 5 12 12 5"></polyline>
+            </svg>
+        </button>
+        <div class="stack">
+            <h2>⚙️ Sistema y Reglas</h2>
+
+            <!-- REGLAS DEL JUEGO -->
+            <div class="system-section">
+                <h3 class="system-section-title">📘 Reglas de la Pocha</h3>
+
+                <!-- Reglas Básicas -->
+                <div class="glass-panel">
+                    <h4>🎯 Objetivo</h4>
+                    <p>El objetivo es acertar el número de bazas que te harás en cada ronda. Los puntos se obtienen por
+                        cada acierto y se pierden por cada fallo.</p>
+                </div>
+
+                <!-- Modos de Juego -->
+                <div class="glass-panel">
+                    <h4>🃏 Modos de Juego</h4>
+                    <div class="rules-modes-list">
+                        <div class="rule-mode-item">
+                            <h5>Partida Normal</h5>
+                            <p>Las rondas van subiendo de 1 carta hasta el máximo posible, se juegan tantas rondas como
+                                jugadores en el máximo, y luego se baja hasta 1 carta de nuevo.</p>
+                        </div>
+                        <div class="rule-mode-item">
+                            <h5>Pocha Rápida</h5>
+                            <p>Una versión acelerada. En todas las rondas se juega con el número máximo de cartas
+                                posible. Ideal para partidas más cortas y directas.</p>
+                        </div>
+                        <div class="rule-mode-item">
+                            <h5>Rápida Subasta</h5>
+                            <p>Se juega siempre con el máximo de cartas. Los jugadores pujan para decidir quién elige el
+                                palo que pinta. El ganador debe hacerse, como mínimo, las bazas que ha pujado.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Sistema de Puntuación -->
+                <div class="glass-panel">
+                    <h4>📊 Sistema de Puntuación</h4>
+                    <p>Puedes personalizar los puntos abajo:</p>
+                    <ul style="margin-top: 1rem; padding-left: 1.5rem;">
+                        <li><strong>Puntos por acierto:</strong> Se suman cuando acertas tu predicción</li>
+                        <li><strong>Puntos por baza (acierto):</strong> Bonus por cada baza ganada cuando has acertado
+                        </li>
+                        <li><strong>Puntos por baza (fallo):</strong> Penalización por cada baza cuando has fallado</li>
+                        <li><strong>Oros ×2:</strong> Cuando está activo, las bazas de oros valen el doble</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- REGLAS DE LA CASA -->
+            <div class="system-section">
+                <h3 class="system-section-title">🏠 Reglas de la Casa</h3>
+                <div class="glass-panel" id="rules-menu-house-rules">
+                    <p class="opacity-70 mb-3">Personaliza las reglas especiales para tus partidas.</p>
+                    <div id="rules-menu-house-rules-container"></div>
+                </div>
+            </div>
+
+            <!-- AJUSTES DEL SISTEMA -->
+            <div class="system-section">
+                <h3 class="system-section-title">⚙️ Ajustes del Sistema</h3>
+
+                <!-- Ajustes Visuales -->
+                <div class="glass-panel">
+                    <h4>🎨 Ajustes Visuales</h4>
+                    <div class="setting-row">
+                        <label data-translate="atmosphere">Ambiente</label>
+                        <select id="atmosphere-selector-system">
+                            <option value="casino" selected>Casino Royale (Recomendado)</option>
+                            <option value="light">Claro</option>
+                            <option value="dark">Oscuro</option>
+
+                            <option value="cyberpunk" class="user-pro-only">Cyberpunk Neon 👑</option>
+                        </select>
+                    </div>
+                    <div class="setting-row">
+                        <label for="animations-toggle-system" data-translate="animations">Animaciones</label>
+                        <div class="toggle-switch">
+                            <input type="checkbox" id="animations-toggle-system">
+                            <label for="animations-toggle-system" class="slider"></label>
+                        </div>
+                    </div>
+                    <div class="setting-row">
+                        <label for="wakelock-toggle-system" title="Evita que la pantalla se apague mientras juegas">
+                            💡 Pantalla siempre activa
+                        </label>
+                        <div class="toggle-switch">
+                            <input type="checkbox" id="wakelock-toggle-system">
+                            <label for="wakelock-toggle-system" class="slider"></label>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Ajustes de Idioma -->
+                <div class="glass-panel">
+                    <h4>🌍 Idioma</h4>
+                    <div class="setting-row">
+                        <label data-translate="language">Idioma</label>
+                        <select id="language-select-system">
+                            <option value="es">Español</option>
+                            <option value="en">English</option>
+                            <option value="it">Italiano</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- Ajustes de Puntuación -->
+                <div class="glass-panel">
+                    <h4>⚙️ Reglas de Puntuación</h4>
+                    <div class="setting-row"><label data-translate="points_hit">Puntos acierto:</label><input
+                            type="number" id="hit-base-system" value="10" class="glass-input-num"></div>
+                    <div class="setting-row"><label data-translate="points_trick_hit">Puntos/baza:</label><input
+                            type="number" id="hit-trick-system" value="5" class="glass-input-num"></div>
+                    <div class="setting-row"><label data-translate="points_trick_miss">Fallo/baza:</label><input
+                            type="number" id="miss-trick-system" value="-5" class="glass-input-num"></div>
+                </div>
+
+                <!-- Botón restaurar -->
+                <div class="glass-panel">
+                    <button id="reset-settings-system-btn" class="btn-danger w-full"
+                        data-translate="restore_default_settings">RESTAURAR FÁBRICA</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pantalla de Estadísticas Globales -->
+    <!-- PROPÓSITO: Muestra resumen de estadísticas agregadas del Usuario (solo lectura) -->
+    <!-- NOTA: El botón "Borrar datos" es acción destructiva, no modificación normal -->
+    <section id="global-stats-menu" class="screen">
+        <button class="back-btn" id="back-global-stats" data-action="go-back">
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
+                stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <line x1="19" y1="12" x2="5" y2="12"></line>
+                <polyline points="12 19 5 12 12 5"></polyline>
+            </svg>
+        </button>
+        <div class="stack">
+            <h2>📊 Estadísticas Globales</h2>
+            <div id="global-records" class="global-records"></div>
+            <div class="table-container glass-panel" id="global-ranking-table"></div>
+            <button id="reset-global-stats-btn" class="btn-danger mt-4" data-translate="delete_all_stats">BORRAR
+                DATOS</button>
+        </div>
+    </section>
+
+    <!-- Pantalla de Perfil -->
+    <!-- PROPÓSITO: Muestra y Modifica Usuario -->
+    <!-- PANTALLA DE PROGRESO - Dashboard Layout -->
+    <section id="profile-menu" class="screen profile-dashboard-screen">
+        <!-- Botón de volver fijo -->
+        <button class="back-btn back-btn-fixed" id="back-profile" data-action="go-back">
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
+                stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <line x1="19" y1="12" x2="5" y2="12"></line>
+                <polyline points="12 19 5 12 12 5"></polyline>
+            </svg>
+        </button>
+
+        <!-- Contenedor Dashboard Grid -->
+        <div class="profile-dashboard">
+            <!-- COLUMNA IZQUIERDA: Perfil y Stats -->
+            <aside class="profile-sidebar">
+                <!-- Identidad del jugador -->
+                <div class="profile-identity glass-panel">
+                    <div class="profile-identity-header">
+                        <div class="profile-avatar-wrapper">
+                            <div id="profile-card-icon" class="profile-card-icon">
+                                <svg viewBox="0 0 24 24" fill="currentColor" class="user-icon-svg-large">
+                                    <path fill-rule="evenodd"
+                                        d="M7.5 6a4.5 4.5 0 119 0 4.5 4.5 0 01-9 0zM3.751 20.105a8.25 8.25 0 0116.498 0 .75.75 0 01-.437.695A18.683 18.683 0 0112 22.5c-2.786 0-5.433-.608-7.812-1.7a.75.75 0 01-.437-.695z"
+                                        clip-rule="evenodd" />
+                                </svg>
+                            </div>
+                            <div id="profile-card-badge" class="profile-card-badge hidden"></div>
+                        </div>
+                        <div class="profile-identity-info">
+                            <div id="profile-player-name" class="profile-player-name">Jugador</div>
+                            <div id="profile-player-title" class="profile-player-title"></div>
+                            <div id="player-rank" class="player-rank-small">Novato</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Stats Clave -->
+                <div id="profile-key-stats" class="profile-key-stats glass-panel">
+                    <h3 class="profile-section-title">📊 Estadísticas</h3>
+                    <div id="profile-key-stats-content" class="profile-key-stats-grid">
+                        <!-- Se llenará dinámicamente -->
+                    </div>
+                </div>
+
+                <!-- Temporada Actual - Barra de Nivel/XP -->
+                <div id="profile-season" class="profile-season glass-panel">
+                    <h3 class="profile-section-title">🏅 Temporada</h3>
+                    <div id="profile-season-content" class="season-content">
+                        <!-- Nivel actual -->
+                        <div class="season-level">
+                            <span class="level-number" id="season-level-number">Nivel 1</span>
+                            <span class="level-badge">🌟</span>
+                        </div>
+                        <!-- Barra de XP -->
+                        <div class="xp-progress-container">
+                            <div class="xp-progress-bar">
+                                <div class="xp-progress-fill" id="xp-progress-fill" style="width: 35%;"></div>
+                            </div>
+                        </div>
+                        <!-- Info XP -->
+                        <div class="xp-info">
+                            <span class="xp-current" id="xp-current">XP: 350 / 1000</span>
+                            <span class="xp-timer" id="xp-timer">Termina en 28 días</span>
+                        </div>
+                    </div>
+                </div>
+            </aside>
+
+            <!-- COLUMNA DERECHA: Contenido Principal -->
+            <main class="profile-main-content">
+                <!-- Logro Destacado -->
+                <div id="profile-featured-achievement" class="profile-featured-achievement glass-panel">
+                    <h3 class="profile-section-title">⭐ Logro Destacado</h3>
+                    <div id="profile-featured-achievement-content" class="featured-content">
+                        <!-- Placeholder: Logro destacado -->
+                        <div class="featured-achievement-placeholder">
+                            <span class="featured-icon">🎯</span>
+                            <div class="featured-info">
+                                <span class="featured-title">Primera Victoria</span>
+                                <span class="featured-desc">Gana tu primera partida</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Títulos Desbloqueados - Chips/Medallas -->
+                <div id="profile-titles" class="profile-titles glass-panel">
+                    <h3 class="profile-section-title">🏆 Títulos Desbloqueados</h3>
+                    <div id="profile-titles-content" class="titles-chips-container">
+                        <!-- Chips de títulos placeholder -->
+                        <div class="title-chip title-chip-green">
+                            <span class="chip-icon">🌱</span>
+                            <span class="chip-text">Novato</span>
+                        </div>
+                        <div class="title-chip title-chip-blue">
+                            <span class="chip-icon">🃏</span>
+                            <span class="chip-text">Jugador</span>
+                        </div>
+                        <div class="title-chip title-chip-locked">
+                            <span class="chip-icon">🔒</span>
+                            <span class="chip-text">Experto</span>
+                        </div>
+                        <div class="title-chip title-chip-locked">
+                            <span class="chip-icon">🔒</span>
+                            <span class="chip-text">Maestro</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Logros - Con contador y barra de progreso -->
+                <div id="profile-achievements-section" class="profile-achievements-section glass-panel">
+                    <div class="achievements-header">
+                        <h3 class="profile-section-title">🎮 Logros</h3>
+                        <!-- Contador de progreso -->
+                        <div class="achievements-counter">
+                            <span class="counter-current" id="achievements-unlocked">2</span>
+                            <span class="counter-separator">/</span>
+                            <span class="counter-total" id="achievements-total">12</span>
+                            <span class="counter-label">Conseguidos</span>
+                        </div>
+                    </div>
+                    <!-- Barra de progreso circular -->
+                    <div class="achievements-progress-visual">
+                        <div class="progress-ring-container">
+                            <svg class="progress-ring" viewBox="0 0 100 100">
+                                <circle class="progress-ring-bg" cx="50" cy="50" r="42" />
+                                <circle class="progress-ring-fill" cx="50" cy="50" r="42" stroke-dasharray="264"
+                                    stroke-dashoffset="220" id="achievements-ring" />
+                            </svg>
+                            <div class="progress-ring-text">
+                                <span class="ring-percent" id="achievements-percent">17%</span>
+                            </div>
+                        </div>
+                        <div class="achievements-summary">
+                            <p class="summary-text">¡Sigue jugando para desbloquear más logros!</p>
+                            <button id="view-all-achievements-btn" class="btn-achievements-more"
+                                data-action="view-achievements">
+                                Ver todos los logros
+                            </button>
+                        </div>
+                    </div>
+                    <!-- Preview de próximos logros -->
+                    <div id="profile-achievements-preview" class="achievements-preview">
+                        <div class="next-achievement">
+                            <span class="next-icon">🏆</span>
+                            <div class="next-info">
+                                <span class="next-title">Próximo: Veterano</span>
+                                <span class="next-progress">Juega 5 partidas más</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </main>
+        </div>
+    </section>
+
+    <!-- Menú de Logros (mantener para acceso completo) -->
+    <section id="achievements-menu" class="screen">
+        <button class="back-btn" id="back-achievements" data-action="go-back">
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
+                stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <line x1="19" y1="12" x2="5" y2="12"></line>
+                <polyline points="12 19 5 12 12 5"></polyline>
+            </svg>
+        </button>
+        <div class="stack">
+            <h2>🏆 Logros</h2>
+            <p class="text-center opacity-70 mb-4">Desbloquea medallas y conquista la mesa</p>
+            <div id="achievements-list" class="achievements-list"></div>
+        </div>
+    </section>
+
+    <!-- Menú de Ajustes -->
+    <section id="settings-menu" class="screen settings-dashboard-screen">
+        <button class="back-btn back-btn-fixed" id="back-settings" data-action="go-back">
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
+                stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <line x1="19" y1="12" x2="5" y2="12"></line>
+                <polyline points="12 19 5 12 12 5"></polyline>
+            </svg>
+        </button>
+        <div class="settings-wrapper">
+            <h2 data-translate="settings" class="settings-title">CONFIGURACIÓN</h2>
+            <div id="settings-container" class="settings-grid">
+                <div class="setting-card glass-panel">
+                    <h3>🎨 Visual y Experiencia</h3>
+                    <!-- SELECTOR DE ATMÓSFERA -->
+                    <div class="setting-row">
+                        <label data-translate="atmosphere">Ambiente</label>
+                        <select id="atmosphere-selector">
+                            <option value="casino" selected>Casino Royale</option>
+
+                            <option value="dark">Modo Oscuro</option>
+                            <option value="light">Modo Claro</option>
+                            <option value="cyberpunk" class="user-pro-only">Cyberpunk Neón 👑</option>
+                        </select>
+                    </div>
+                    <div class="setting-row">
+                        <label for="animations-toggle" data-translate="animations">Animaciones</label>
+                        <div class="toggle-switch">
+                            <input type="checkbox" id="animations-toggle">
+                            <label for="animations-toggle" class="slider"></label>
+                        </div>
+                    </div>
+                    <!-- MEJORA: Switch para Pantalla Siempre Encendida -->
+                    <div class="setting-row">
+                        <label for="wakelock-toggle" title="Evita que la pantalla se apague mientras juegas">
+                            💡 Pantalla siempre activa
+                        </label>
+                        <div class="toggle-switch">
+                            <input type="checkbox" id="wakelock-toggle">
+                            <label for="wakelock-toggle" class="slider"></label>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Audio Settings -->
+                <div id="audio-settings-container"></div>
+
+                <div class="setting-card glass-panel">
+                    <h3 data-translate="general">🌍 Sistema</h3>
+                    <div class="setting-row">
+                        <label data-translate="language">Idioma</label>
+                        <select id="language-select">
+                            <option value="es">Español</option>
+                            <option value="en">English</option>
+                            <option value="it">Italiano</option>
+                        </select>
+                    </div>
+                    <button id="reset-settings-btn" class="btn-danger w-full mt-2"
+                        data-translate="restore_default_settings">RESTAURAR FÁBRICA</button>
+                </div>
+
+                <!-- Información del Producto -->
+                <div class="setting-card glass-panel">
+                    <h3>ℹ️ Información</h3>
+                    <div class="setting-row">
+                        <button id="changelog-btn" class="btn-secondary w-full mb-2">🆕 Novedades</button>
+                        <button id="about-btn" class="btn-secondary w-full">🧑‍💻 Acerca de</button>
+                    </div>
+                </div>
+
+                <!-- Información de Usuario (solo mostrar si está logueado) -->
+                <div class="setting-card glass-panel" id="user-info-card" style="display: none;">
+                    <h3>👤 Mi Cuenta</h3>
+                    <div id="user-logged-in" class="user-section">
+                        <div class="setting-row">
+                            <label>Email:</label>
+                            <span id="user-email-display" class="user-info"></span>
+                        </div>
+                        <div class="setting-row mt-2">
+                            <button id="sync-btn" class="btn-secondary w-full mb-2">🔄 SINCRONIZAR DATOS</button>
+                            <button id="logout-btn" class="btn-danger w-full">CERRAR SESIÓN</button>
+                        </div>
+                        <p class="text-center opacity-70 mt-2 text-sm">Tus partidas se guardan automáticamente en la
+                            nube</p>
+                    </div>
+                </div>
+
+                <!-- Sección para modo invitado -->
+                <div class="setting-card glass-panel" id="guest-info-card" style="display: none;">
+                    <h3>👤 Modo Invitado</h3>
+                    <div class="user-section">
+                        <p class="text-center opacity-70 mb-4">Estás jugando como invitado. Las partidas solo se guardan
+                            en este dispositivo.</p>
+                        <div class="setting-row mt-2">
+                            <button id="go-to-login-btn" class="btn-primary w-full">🔐 CREAR CUENTA O INICIAR
+                                SESIÓN</button>
+                        </div>
+                        <p class="text-center opacity-70 mt-2 text-sm">Crea una cuenta para sincronizar tus partidas
+                            entre dispositivos</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pantalla de Changelog -->
+    <section id="changelog-menu" class="screen screen-narrow">
+        <button class="back-btn" id="back-changelog" data-action="go-back">
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
+                stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <line x1="19" y1="12" x2="5" y2="12"></line>
+                <polyline points="12 19 5 12 12 5"></polyline>
+            </svg>
+        </button>
+        <div class="stack">
+            <h2>🆕 Novedades de la Versión</h2>
+            <div id="changelog-content" class="changelog-container">
+                <!-- Se renderizará dinámicamente -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Pantalla de Acerca de / Créditos -->
+    <section id="about-menu" class="screen screen-narrow">
+        <button class="back-btn" id="back-about" data-action="go-back">
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
+                stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <line x1="19" y1="12" x2="5" y2="12"></line>
+                <polyline points="12 19 5 12 12 5"></polyline>
+            </svg>
+        </button>
+        <div class="stack">
+            <div class="about-header glass-panel">
+                <div class="about-logo">🃏</div>
+                <h2>La Pocha</h2>
+                <p class="about-version">v6.1 Ultimate Edition</p>
+            </div>
+
+            <div class="about-section glass-panel">
+                <h3>👨‍💻 Autor</h3>
+                <p>Desarrollado con dedicación para la comunidad de jugadores de La Pocha.</p>
+            </div>
+
+            <div class="about-section glass-panel">
+                <h3>🆕 Últimas Novedades</h3>
+                <div id="about-changelog-preview" class="about-changelog-preview">
+                    <!-- Se llenará dinámicamente -->
+                </div>
+            </div>
+
+            <div class="about-section glass-panel">
+                <h3>💝 Agradecimientos</h3>
+                <p>Gracias a todas las personas que han jugado La Pocha durante generaciones y mantienen viva esta
+                    tradición. Este proyecto existe para honrar ese legado y hacer que el juego sea más accesible para
+                    todos.</p>
+                <p class="mt-2">Gracias también a todos los que han probado la app, reportado bugs y sugerido mejoras.
+                    Vuestra feedback es invaluable.</p>
+            </div>
+
+            <div class="about-footer glass-panel">
+                <p class="text-center opacity-70">Hecho con ❤️ para la comunidad</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Modales (Glassmorphism) -->
+    <div id="warning-modal" class="modal hidden">
+        <div class="modal-content glass-panel">
+            <h3 data-translate="all_players_hit_title">¡Cuidado!</h3>
+            <p data-translate="all_players_hit_desc">Todos han acertado.</p><button id="close-warning">OK</button>
+        </div>
+    </div>
+
+    <div id="continue-modal" class="modal hidden">
+        <div class="modal-content glass-panel exit-modal-content">
+            <div class="exit-modal-header">
+                <h3 data-translate="what_to_do">¿Qué deseas hacer?</h3>
+                <p id="continue-message" class="continue-message-text"></p>
+            </div>
+            <div class="exit-modal-actions continue-modal-actions">
+                <button id="continue-yes" data-action="continue-yes" class="modal-btn primary">CONTINUAR
+                    JUGANDO</button>
+                <button id="continue-no" data-action="continue-no" class="modal-btn secondary">FINALIZAR
+                    PARTIDA</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="rules-modal" class="modal hidden">
+        <div class="modal-content glass-panel">
+            <h3 id="rules-modal-title"></h3>
+            <p id="rules-modal-content"></p>
+            <button id="close-rules-modal">Entendido</button>
+        </div>
+    </div>
+
+    <div id="exit-game-modal" class="modal hidden">
+        <div class="modal-content glass-panel exit-modal-content">
+            <div class="exit-modal-header">
+                <h3 data-translate="exit_game_title">¿Salir?</h3>
+                <p data-translate="exit_game_desc">¿Seguro que quieres salir? Se guardará el progreso.</p>
+            </div>
+            <div class="exit-modal-actions">
+                <button id="exit-game-yes" data-action="confirm-exit-game" class="btn-exit-danger">SALIR</button>
+                <button id="exit-game-no" data-action="cancel-exit-game" class="btn-exit-continue">SEGUIR</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal de Confirmación (para eliminar partidas, etc.) -->
+    <div id="confirm-modal" class="modal hidden">
+        <div class="modal-content glass-panel exit-modal-content">
+            <div class="exit-modal-header">
+                <h3 id="confirm-modal-title">Confirmar</h3>
+                <p id="confirm-modal-message">¿Estás seguro?</p>
+            </div>
+            <div class="exit-modal-actions confirm-modal-actions">
+                <button id="confirm-modal-yes" class="btn-exit-danger">ACEPTAR</button>
+                <button id="confirm-modal-no" class="btn-exit-continue">CANCELAR</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="change-deck-modal" class="modal hidden">
+        <div class="modal-content glass-panel">
+            <h3 data-translate="change_deck_title">Cambiar Baraja</h3>
+            <!-- Corrección de texto: ya no es destructivo -->
+            <p data-translate="change_deck_warning">Se ajustará el límite de cartas para las rondas futuras.</p>
+            <div class="row centered-row mt-4">
+                <button id="new-deck-minus-btn" class="btn-num">-</button>
+                <input type="number" id="new-deck-input" class="glass-input-num">
+                <button id="new-deck-plus-btn" class="btn-num">+</button>
+            </div>
+            <p id="change-deck-error" class="text-danger hidden"></p>
+            <div class="continue-modal-options mt-4">
+                <button id="confirm-deck-change" class="btn-success">CONFIRMAR</button>
+                <button id="cancel-deck-change" class="btn-danger">CANCELAR</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="reorder-players-modal" class="modal hidden">
+        <div class="modal-content glass-panel" style="max-width: 500px;">
+            <h3>🔄 Ordenar Jugadores</h3>
+            <p style="font-size: 0.9em; opacity: 0.8; margin-bottom: 1.5rem;">Arrastra los jugadores para ordenarlos
+                como están sentados físicamente alrededor de la mesa.</p>
+            <div id="reorder-players-list" class="reorder-players-list"></div>
+            <div class="continue-modal-options mt-4">
+                <button id="confirm-reorder" class="btn-success">GUARDAR ORDEN</button>
+                <button id="cancel-reorder" class="btn-danger">CANCELAR</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="organize-table-modal" class="modal hidden">
+        <div class="modal-content organize-modal-content glass-panel">
+            <h3>🎯 Organizar Mesa</h3>
+
+            <div class="organize-modal-layout">
+                <!-- Columna izquierda: Vista Previa de la Mesa -->
+                <div class="organize-modal-preview">
+                    <label style="display: block; margin-bottom: 0.5rem; font-weight: 600;">Vista Previa:</label>
+                    <div id="organize-table-preview" class="game-table-container">
+                        <div id="organize-round-table" class="game-table">
+                            <div id="organize-round-table-players" class="game-table-players"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Columna derecha: Controles -->
+                <div class="organize-modal-controls">
+                    <div style="margin-bottom: 2rem;">
+                        <label style="display: block; margin-bottom: 0.5rem; font-weight: 600;">Forma de la
+                            Mesa:</label>
+                        <div class="table-shape-selector" style="display: flex; gap: 1rem; margin-bottom: 1.5rem;">
+                            <button id="table-shape-round" class="table-shape-btn active" data-shape="round">
+                                <div class="shape-icon">⭕</div>
+                                <span>Redonda</span>
+                            </button>
+                            <button id="table-shape-square" class="table-shape-btn" data-shape="square">
+                                <div class="shape-icon">⬜</div>
+                                <span>Cuadrada</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div style="margin-bottom: 2rem;">
+                        <label style="display: block; margin-bottom: 0.5rem; font-weight: 600;">Orden de
+                            Jugadores:</label>
+                        <p style="font-size: 0.9em; opacity: 0.8; margin-bottom: 1rem;">Arrastra los jugadores para
+                            ordenarlos como están sentados físicamente.</p>
+                        <div id="organize-players-list" class="reorder-players-list"></div>
+                    </div>
+
+                    <div class="continue-modal-options">
+                        <button id="confirm-organize" class="btn-success">GUARDAR</button>
+                        <button id="cancel-organize" class="btn-danger">CANCELAR</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Carga Main (Vite Entry Point) -->
+    <script type="module" src="js/main.js"></script>
+
+
+</body>
+
+</html>

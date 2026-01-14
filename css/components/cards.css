@@ -1,0 +1,526 @@
+/* CARDS.CSS - Estilos para las tarjetas y cartas del juego */
+
+/* Estilos para elementos interactivos genéricos con data-action */
+[data-action] {
+    cursor: pointer;
+    transition: transform 0.1s ease, filter 0.2s ease, box-shadow 0.2s ease;
+    user-select: none;
+}
+
+[data-action]:active {
+    transform: scale(0.96);
+    filter: brightness(0.9);
+}
+
+/* Tarjetas de Menú Interactivas (Ej: Modos de juego) */
+.menu-card {
+    display: flex;
+    align-items: center;
+    gap: 1.2rem;
+    padding: 1.5rem;
+    background: rgba(var(--glass-bg), 0.1);
+    border: 1px solid var(--glass-border);
+    border-radius: var(--radius-lg);
+    cursor: pointer;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    backdrop-filter: blur(10px);
+    margin-bottom: 1rem;
+    position: relative;
+    overflow: hidden;
+}
+
+.menu-card:hover {
+    background: rgba(255, 255, 255, 0.15);
+    border-color: var(--primary);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+    transform: translateY(-2px);
+}
+
+.menu-card:active {
+    transform: scale(0.98);
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+}
+
+/* Icono grande en la tarjeta */
+.menu-card .icon {
+    font-size: 2.2rem;
+    filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.3));
+    transition: transform 0.3s ease;
+}
+
+.menu-card:hover .icon {
+    transform: scale(1.1) rotate(5deg);
+}
+
+/* Contenido de texto */
+.menu-card .text-content {
+    flex: 1;
+}
+
+.menu-card h3 {
+    margin: 0;
+    font-size: 1.3rem;
+    color: var(--text);
+    text-align: left;
+    margin-bottom: 0.3rem;
+}
+
+.menu-card p {
+    margin: 0;
+    font-size: 0.9rem;
+    color: var(--text-muted);
+    line-height: 1.4;
+}
+
+/* Botón de información 'i' */
+.menu-card .info-icon {
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.8rem;
+    color: rgba(255, 255, 255, 0.7);
+    transition: all 0.2s ease;
+}
+
+.menu-card:hover .info-icon {
+    border-color: var(--primary);
+    color: var(--primary);
+    background: rgba(var(--primary), 0.1);
+}
+
+/* Badges / Etiquetas (Ej: Modo Pro) */
+.unlock-badge {
+    display: inline-block;
+    background: linear-gradient(135deg, #FFD700, #FDB931);
+    color: #000;
+    font-size: 0.7rem;
+    font-weight: 800;
+    padding: 0.2rem 0.6rem;
+    border-radius: 20px;
+    margin-top: 0.5rem;
+    text-transform: uppercase;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+}
+
+/* Estados deshabilitados */
+.menu-card[aria-disabled="true"],
+.menu-card.disabled {
+    opacity: 0.6;
+    pointer-events: none;
+    filter: grayscale(0.8);
+}
+
+/* ============================================
+   PLAYING CARDS - Naipes Españoles (AI Mode)
+   ============================================ */
+
+/* Card Play Section Layout */
+.cards-play-section {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    background: var(--bg);
+    z-index: 10;
+}
+
+.cards-play-section.hidden {
+    display: none;
+}
+
+.cards-play-layout {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    padding: 1rem;
+    gap: 0.5rem;
+}
+
+/* Round Info Bar */
+.round-info-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0.5rem 1rem;
+    background: rgba(var(--glass-bg), 0.1);
+    border-radius: var(--radius-md);
+}
+
+.round-info-bar .round-number {
+    font-weight: 600;
+    color: var(--text);
+}
+
+.turn-indicator {
+    font-size: 0.9rem;
+    padding: 0.3rem 0.8rem;
+    border-radius: 20px;
+    background: rgba(255, 255, 255, 0.1);
+}
+
+.turn-indicator.my-turn {
+    background: rgba(76, 175, 80, 0.2);
+    color: #4CAF50;
+    animation: pulse-turn 1.5s ease-in-out infinite;
+}
+
+.turn-indicator.waiting {
+    background: rgba(255, 152, 0, 0.15);
+    color: #FF9800;
+}
+
+@keyframes pulse-turn {
+
+    0%,
+    100% {
+        opacity: 1;
+    }
+
+    50% {
+        opacity: 0.7;
+    }
+}
+
+/* === Individual Playing Card === */
+/* === Individual Playing Card === */
+.playing-card {
+    position: relative;
+    width: var(--card-width, 70px);
+    height: var(--card-height, 100px);
+    border-radius: 8px;
+    /* Smooth corners */
+    background-color: white;
+    /* Clean paper base */
+    background-image: linear-gradient(135deg, #fff 0%, #f9fafb 100%);
+    /* Subtle texture */
+    box-shadow:
+        1px 1px 0 rgba(0, 0, 0, 0.1),
+        /* Layer 1: Edge definition */
+        3px 3px 6px -1px rgba(0, 0, 0, 0.15);
+    /* Layer 2: Depth */
+    border: 1px solid rgba(0, 0, 0, 0.1);
+    cursor: default;
+    transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.2s ease;
+    flex-shrink: 0;
+    overflow: hidden;
+    user-select: none;
+}
+
+/* Card Sizes */
+.playing-card.card-small {
+    --card-width: 50px;
+    --card-height: 72px;
+    font-size: 0.7rem;
+    border-radius: 6px;
+}
+
+.playing-card.card-normal {
+    --card-width: 70px;
+    --card-height: 100px;
+    font-size: 0.9rem;
+}
+
+.playing-card.card-large {
+    --card-width: 90px;
+    /* Slightly larger for hand */
+    --card-height: 126px;
+    font-size: 1.1rem;
+    border-radius: 10px;
+}
+
+/* Card Face */
+.card-face {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 4px;
+}
+
+.card-corner {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    color: var(--suit-color, #333);
+}
+
+.card-corner-bottom {
+    transform: rotate(180deg);
+    align-self: flex-end;
+}
+
+.card-value {
+    font-weight: 700;
+    font-size: 1.1em;
+    line-height: 1;
+}
+
+.card-suit {
+    font-size: 0.9em;
+    line-height: 1;
+}
+
+.card-center {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.card-center-suit {
+    font-size: 2.5em;
+    opacity: 0.9;
+}
+
+/* Card Back */
+.playing-card.card-facedown .card-face {
+    display: none;
+}
+
+.card-back {
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(135deg, #1a4a5e 0%, #0d2d3a 100%);
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 2px solid rgba(255, 255, 255, 0.2);
+}
+
+.card-back-pattern {
+    font-size: 2rem;
+    opacity: 0.5;
+}
+
+/* Card States */
+.playing-card.card-selected {
+    transform: translateY(-15px);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+}
+
+.playing-card.card-disabled {
+    filter: grayscale(0.5) brightness(0.8);
+    cursor: not-allowed;
+}
+
+/* === Player Hand (Fan Layout) === */
+.player-hand-container {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    padding: 1rem;
+    display: flex;
+    justify-content: center;
+    background: linear-gradient(to top, rgba(0, 0, 0, 0.3) 0%, transparent 100%);
+    z-index: 100;
+}
+
+.player-hand {
+    display: flex;
+    justify-content: center;
+    align-items: flex-end;
+    padding: 0.5rem;
+}
+
+.hand-card-wrapper {
+    transition: transform 0.2s ease, z-index 0s 0.2s;
+    transform: rotate(var(--rotation, 0deg)) translateY(var(--translate-y, 0px));
+    margin: 0 -15px;
+    /* Overlap cards */
+    z-index: 1;
+}
+
+.hand-card-wrapper:hover {
+    z-index: 100;
+    transition: transform 0.15s ease, z-index 0s;
+}
+
+.hand-card-wrapper.clickable {
+    cursor: pointer;
+}
+
+.hand-card-wrapper.clickable:hover .playing-card {
+    transform: translateY(-20px) scale(1.05);
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.4);
+}
+
+.hand-card-wrapper.clickable:active .playing-card {
+    transform: translateY(-15px) scale(1.02);
+}
+
+/* === Trick Table (Center Area) === */
+.trick-table-container {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 1rem;
+}
+
+.trick-table {
+    position: relative;
+    width: 280px;
+    height: 280px;
+    border-radius: 50%;
+    background: rgba(var(--glass-bg), 0.1);
+    border: 2px dashed rgba(255, 255, 255, 0.1);
+}
+
+.trick-slot {
+    position: absolute;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.3rem;
+}
+
+.trick-slot-bottom {
+    bottom: -20px;
+    left: 50%;
+    transform: translateX(-50%);
+}
+
+.trick-slot-top {
+    top: -20px;
+    left: 50%;
+    transform: translateX(-50%);
+}
+
+.trick-slot-left {
+    left: -30px;
+    top: 50%;
+    transform: translateY(-50%);
+}
+
+.trick-slot-right {
+    right: -30px;
+    top: 50%;
+    transform: translateY(-50%);
+}
+
+.trick-player-name {
+    font-size: 0.75rem;
+    color: var(--text-muted);
+    white-space: nowrap;
+}
+
+.trick-card-slot {
+    width: 60px;
+    height: 85px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.empty-card-slot {
+    width: 50px;
+    height: 72px;
+    border: 2px dashed rgba(255, 255, 255, 0.2);
+    border-radius: 6px;
+}
+
+/* === Trump Card Display === */
+.trump-card-container {
+    position: absolute;
+    top: 60px;
+    right: 1rem;
+    z-index: 50;
+}
+
+.trump-card-display {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.3rem;
+    padding: 0.5rem;
+    background: rgba(var(--glass-bg), 0.15);
+    border-radius: var(--radius-md);
+    border: 1px solid rgba(255, 215, 0, 0.3);
+}
+
+.trump-label {
+    font-size: 0.75rem;
+    color: #FFD700;
+    font-weight: 600;
+}
+
+.trump-card-wrapper .playing-card {
+    box-shadow: 0 0 10px rgba(255, 215, 0, 0.3);
+}
+
+/* === Tricks Won Display === */
+.tricks-won-display {
+    position: absolute;
+    top: 60px;
+    left: 1rem;
+    z-index: 50;
+}
+
+.tricks-won-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.3rem;
+    padding: 0.5rem;
+    background: rgba(var(--glass-bg), 0.15);
+    border-radius: var(--radius-md);
+}
+
+.tricks-won-item {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    font-size: 0.75rem;
+    padding: 0.2rem 0.4rem;
+    border-radius: 4px;
+}
+
+.tricks-won-item.is-me {
+    background: rgba(76, 175, 80, 0.2);
+    font-weight: 600;
+}
+
+.tw-name {
+    color: var(--text-muted);
+}
+
+.tw-count {
+    color: var(--text);
+    font-weight: 500;
+}
+
+/* === Player Hand in Bids Screen (Mini Hand) === */
+.player-hand-bids-container {
+    display: flex;
+    justify-content: center;
+    gap: 5px;
+    padding: 10px;
+    background: rgba(0, 0, 0, 0.2);
+    border-radius: 12px;
+    margin-top: 10px;
+    min-height: 80px;
+    overflow-x: auto;
+    width: 100%;
+    max-width: 600px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.player-hand-bids-container.empty-hand {
+    display: none;
+}
+
+.bids-hand-card {
+    transition: transform 0.2s;
+}
+
+.bids-hand-card:hover {
+    transform: translateY(-5px) scale(1.1);
+    z-index: 10;
+}

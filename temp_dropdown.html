@@ -1,0 +1,49 @@
+<!-- Header -->
+<header class="header-section">
+    <div class="header-left">
+        <div class="logo-small">🃏</div>
+        <div class="header-title">Pocha</div>
+    </div>
+
+    <div class="header-right">
+        <!-- Bid Counter (Solo visible en juego) -->
+        <div id="header-bid-counter" class="bid-counter hidden">
+            <!-- Content injected via JS -->
+        </div>
+
+        <!-- Settings Button -->
+        <button class="settings-icon-btn" data-action="view-settings">
+            ⚙️
+        </button>
+
+        <!-- Profile Avatar Button -->
+        <div class="profile-menu-wrapper">
+            <button id="profile-btn" class="profile-avatar-btn" data-action="toggle-profile-menu">
+                <img src="assets/avatars/avatar_1.png" alt="Profile" class="header-avatar-img">
+            </button>
+
+            <!-- Profile Dropdown Menu - RECREATED -->
+            <div id="profile-dropdown-menu" class="profile-dropdown-menu hidden">
+                <div class="profile-dropdown-header">
+                    <span class="profile-dropdown-name">Jugador</span>
+                    <span class="profile-dropdown-status">En línea</span>
+                </div>
+                <div class="profile-dropdown-content">
+                    <button class="menu-item-btn" data-action="view-profile">
+                        <span class="m-icon">👤</span> Ver Perfil
+                    </button>
+                    <button class="menu-item-btn" data-action="view-history">
+                        <span class="m-icon">📜</span> Historial
+                    </button>
+                    <button class="menu-item-btn" data-action="view-achievements">
+                        <span class="m-icon">🏆</span> Logros
+                    </button>
+                    <div class="menu-divider"></div>
+                    <button class="menu-item-btn" data-action="view-settings">
+                        <span class="m-icon">⚙️</span> Ajustes
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+</header>

@@ -1,0 +1,247 @@
+/* MENU.CSS - Diseño Final Corregido */
+
+/* =========================================
+   1. LAYOUT PRINCIPAL
+   ========================================= */
+#menu {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+    width: 100%;
+    padding: 2rem 1.5rem;
+    /* Reducido de 4rem a 2rem arriba */
+    gap: 1.5rem;
+    /* Reducido de 2.5rem a 1.5rem */
+    box-sizing: border-box;
+    position: relative;
+    z-index: 1;
+}
+
+/* Header con espacio seguro */
+#menu .header-section {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    margin-bottom: 1rem;
+    z-index: 2;
+    /* Asegurar que esté por encima */
+}
+
+/* Botón Principal */
+#start-game-main-btn {
+    margin: 0.5rem 0;
+    z-index: 10;
+    position: relative;
+}
+
+/* Opciones Secundarias */
+.secondary-menu-options {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    width: 100%;
+    max-width: 320px;
+    z-index: 10;
+}
+
+/* =========================================
+   2. VERSIÓN APP
+   ========================================= */
+.game-version {
+    position: fixed;
+    bottom: 1rem;
+    right: 1rem;
+    font-size: 0.85rem;
+    opacity: 0.7;
+    pointer-events: none;
+    color: var(--text-sec);
+    z-index: 100;
+}
+
+/* =========================================
+   3. INPUTS GLOBAL
+   ========================================= */
+select,
+.glass-input {
+    background: var(--input-bg);
+    color: var(--text);
+    border: 1px solid var(--input-border);
+    border-radius: 8px;
+    padding: 0.6rem;
+    width: 100%;
+}
+
+option {
+    background: #1a1a2e;
+    color: #fff;
+}
+
+/* =========================================
+   4. TEMA LIGHT (Correcciones)
+   ========================================= */
+[data-theme="light"] select,
+[data-theme="light"] .glass-input {
+    background: #fff;
+    color: #000;
+    border-color: #ccc;
+}
+
+[data-theme="light"] option {
+    background: #fff;
+    color: #000;
+}
+
+/* =========================================
+   5. TEMA TABERNA (FIX CRÍTICO)
+   ========================================= */
+
+/* Fondo de Papel (Pergamino) */
+[data-atmosphere="taberna"] #menu::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 90%;
+    max-width: 450px;
+    height: 85%;
+    /* Altura ajustada */
+    background-color: #eaddcf;
+    /* Beige Papel */
+    border: 4px double #5d4037;
+    /* Borde rústico */
+    box-shadow:
+        0 10px 40px rgba(0, 0, 0, 0.8),
+        inset 0 0 60px rgba(139, 69, 19, 0.15);
+    /* Efecto envejecido interior */
+    border-radius: 6px;
+    z-index: 0;
+    /* Detrás del contenido */
+}
+
+/* --- FIX DE LOGOTIPO (LO QUE FALTABA) --- */
+[data-atmosphere="taberna"] .logo {
+    color: #3e2723 !important;
+    /* Marrón oscuro base */
+    text-shadow: 0 1px 0 rgba(255, 255, 255, 0.4);
+}
+
+[data-atmosphere="taberna"] .logo span {
+    color: #d84315 !important;
+    /* Naranja quemado/Teja para "Pocha" */
+}
+
+[data-atmosphere="taberna"] .subtitle {
+    color: #5d4037 !important;
+    /* Marrón medio */
+    font-weight: 600;
+    border-bottom: 2px solid rgba(93, 64, 55, 0.2);
+    padding-bottom: 0.5rem;
+}
+
+/* Fix de Textos Generales dentro del menú */
+[data-atmosphere="taberna"] #menu label,
+[data-atmosphere="taberna"] #menu .game-version {
+    color: #3e2723 !important;
+    font-weight: 700;
+    text-shadow: none;
+}
+
+/* Inputs estilo antiguo */
+[data-atmosphere="taberna"] select,
+[data-atmosphere="taberna"] .glass-input {
+    background: rgba(62, 39, 35, 0.08);
+    color: #3e2723 !important;
+    border: 1px solid #8d6e63;
+    font-family: serif;
+    /* Fuente más clásica */
+}
+
+/* Mode Claro - Welcome Screen - Alta especificidad para sobrescribir casino */
+html[data-theme="light"] #welcome-screen,
+body.light #welcome-screen,
+body[data-theme="light"] #welcome-screen,
+[data-atmosphere="light"] #welcome-screen {
+    background: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 100%) !important;
+    background-color: #f8fafc !important;
+}
+
+/* --- REFINED WELCOME LAYOUT --- */
+#welcome-screen {
+    /* Full Flex Centering */
+    display: flex !important;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+    width: 100%;
+    padding: 2rem;
+    gap: 2rem;
+    z-index: 100;
+}
+
+#welcome-screen .welcome-container {
+    width: 100%;
+    max-width: 450px;
+    /* Limit width for cleaner look */
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+}
+
+#welcome-auth-card {
+    background: var(--bg-panel);
+    border-radius: 20px;
+    padding: 2.5rem;
+    box-shadow: 0 20px 40px -10px rgba(0, 0, 0, 0.15);
+    /* Soft, substantial shadow */
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+}
+
+#welcome-auth-card .welcome-title {
+    margin-bottom: 0.5rem;
+    font-size: 1.8rem;
+    text-align: center;
+}
+
+#welcome-auth-card .welcome-description {
+    text-align: center;
+    color: var(--text-sec);
+    margin-bottom: 1.5rem;
+}
+
+#welcome-screen .auth-input-group {
+    margin-bottom: 1rem;
+}
+
+[data-atmosphere="taberna"] option {
+    background: #eaddcf;
+    color: #3e2723;
+}
+
+/* Botones estilo madera/sello */
+[data-atmosphere="taberna"] .main-action-button {
+    background: linear-gradient(to bottom, #5d4037, #3e2723) !important;
+    color: #f5f5dc !important;
+    /* Texto claro */
+    border: 1px solid #281810;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.4);
+}
+
+[data-atmosphere="taberna"] .secondary-menu-options button {
+    background: transparent;
+    border: 2px solid #5d4037;
+    color: #3e2723 !important;
+    font-weight: 700;
+    transition: all 0.2s;
+}
+
+[data-atmosphere="taberna"] .secondary-menu-options button:hover {
+    background: rgba(93, 64, 55, 0.1);
+}

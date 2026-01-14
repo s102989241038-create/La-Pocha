@@ -1,0 +1,43 @@
+/* FIX: Ensure dropdown buttons are always clickable and VISIBLE */
+.profile-dropdown-menu .menu-item-btn {
+    pointer-events: auto !important;
+    cursor: pointer !important;
+    z-index: 2100005 !important;
+    position: relative;
+    /* Ensure visibility in Dark Mode */
+    color: #ffffff !important;
+    background-color: rgba(255, 255, 255, 0.05) !important;
+}
+
+/* Force text and icons to be white in the dropdown, overriding any theme specificities */
+.profile-dropdown-menu .menu-item-btn .m-text,
+.profile-dropdown-menu .menu-item-btn .m-icon,
+.profile-dropdown-menu .menu-item-btn .m-arrow {
+    color: #ffffff !important;
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.8) !important;
+}
+
+/* Specific overrides for Dark Mode to ensure high contrast */
+[data-atmosphere="dark"] .profile-dropdown-menu .menu-item-btn,
+[data-atmosphere="dark"] .profile-dropdown-menu .menu-item-btn * {
+    color: #ffffff !important;
+}
+
+/* Ensure no child elements block clicks */
+.profile-dropdown-menu .menu-item-btn * {
+    pointer-events: none !important;
+}
+
+/* Ensure the dropdown itself is interactive */
+.profile-dropdown-menu {
+    pointer-events: auto !important;
+}
+
+/* Fix for profile-menu-wrapper to allow clicks to pass through to fixed children */
+.profile-menu-wrapper {
+    pointer-events: none !important;
+}
+
+.profile-menu-wrapper>* {
+    pointer-events: auto !important;
+}

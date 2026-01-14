@@ -1,0 +1,273 @@
+/* PERFORMANCE.CSS - Optimizaciones AGRESIVAS de rendimiento */
+/* PRIORIDAD: Estabilidad > Estética */
+
+/* ============================================
+   1. ELIMINAR TODOS LOS BACKDROP-FILTER
+   Son la causa #1 de problemas de scroll
+   ============================================ */
+
+* {
+    /* ELIMINAR backdrop-filter globalmente */
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+}
+
+/* Reemplazar efecto glass con fondos sólidos */
+.glass-panel,
+.glass-bg,
+.bids-keypad-wrapper,
+#bids,
+.tension-meter-container,
+.toast,
+.modal-content {
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+    /* Usar fondo sólido en su lugar */
+    background: var(--glass-bg) !important;
+}
+
+/* ============================================
+   2. ELIMINAR TODOS LOS FILTER:BLUR
+   ============================================ */
+
+.blob,
+[class*="blur"],
+.blur-bg {
+    filter: none !important;
+    -webkit-filter: none !important;
+}
+
+/* ============================================
+   3. SIMPLIFICAR TODAS LAS SOMBRAS
+   ============================================ */
+
+* {
+    /* Sombra única y simple para todo */
+    --simple-shadow: 0 2px 4px rgba(0, 0, 0, 0.15);
+}
+
+/* Eliminar sombras múltiples y complejas */
+.glass-panel,
+.btn,
+.btn-primary,
+.bids-continue-btn,
+.bid-number-btn,
+.card,
+.panel {
+    box-shadow: var(--simple-shadow) !important;
+}
+
+/* Sin sombras de glow */
+[class*="glow"],
+.primary-glow,
+.success-glow,
+.danger-glow {
+    box-shadow: var(--simple-shadow) !important;
+    text-shadow: none !important;
+}
+
+/* ============================================
+   4. ELIMINAR TODAS LAS ANIMACIONES INFINITAS
+   ============================================ */
+
+/* Desactivar TODAS las animaciones infinitas */
+*[style*="animation"],
+.game-table-avatar.active,
+.dealer-indicator,
+.streak-fire,
+.winner-glow::before,
+.table-avatar-badge,
+.blob,
+.spinner,
+[data-atmosphere="cyberpunk"] .season-card::before,
+.tension-meter-fill,
+.oro-card::before {
+    animation: none !important;
+    animation-play-state: paused !important;
+}
+
+/* Desactivar keyframes costosos */
+@keyframes activePlayerPulse { 0%, 100% { opacity: 1; } }
+@keyframes dealerShine { 0%, 100% { opacity: 1; } }
+@keyframes fire-pulse { 0%, 100% { opacity: 1; } }
+@keyframes fire-text-pulse { 0%, 100% { opacity: 1; } }
+@keyframes zen-glow { 0%, 100% { opacity: 1; } }
+@keyframes oroGlow { 0%, 100% { opacity: 1; } }
+@keyframes pulse { 0%, 100% { opacity: 1; } }
+@keyframes winnerGlow { 0%, 100% { opacity: 1; } }
+@keyframes shimmer { 0%, 100% { opacity: 1; } }
+@keyframes goldShine { 0%, 100% { opacity: 1; } }
+@keyframes avatarShine { 0%, 100% { opacity: 1; } }
+@keyframes badgeFloat { 0%, 100% { opacity: 1; } }
+@keyframes holoShine { 0%, 100% { opacity: 1; } }
+@keyframes backgroundPulse { 0%, 100% { opacity: 1; } }
+@keyframes moviendo { 0%, 100% { opacity: 0; } }
+
+/* ============================================
+   5. TRANSICIONES MÍNIMAS
+   ============================================ */
+
+/* Solo transiciones esenciales y rápidas */
+* {
+    transition-duration: 0.1s !important;
+    transition-property: opacity, background-color !important;
+}
+
+/* Sin transiciones durante scroll */
+html.scrolling *,
+body.scrolling * {
+    transition: none !important;
+}
+
+/* ============================================
+   6. SCROLL OPTIMIZADO
+   ============================================ */
+
+/* Scroll pasivo y suave */
+html, body {
+    scroll-behavior: auto !important; /* Desactivar smooth scroll */
+    overscroll-behavior: contain;
+}
+
+/* Contenedor principal - scroll simple */
+body {
+    overflow-y: auto;
+    overflow-x: hidden;
+    -webkit-overflow-scrolling: touch; /* iOS optimización */
+}
+
+/* ============================================
+   7. CONTENCIÓN AGRESIVA
+   ============================================ */
+
+/* Pantallas no activas - COMPLETAMENTE OCULTAS */
+.screen:not(.active) {
+    display: none !important;
+    visibility: hidden !important;
+    pointer-events: none !important;
+}
+
+/* Componentes pesados - aislados */
+#game,
+#bids,
+#results,
+.bids-layout-optimized {
+    contain: layout style paint;
+}
+
+/* Tabla y gráfico - máxima contención */
+#game .table-container,
+#game .chart-container {
+    contain: strict;
+    content-visibility: auto;
+    contain-intrinsic-size: 0 200px;
+}
+
+/* ============================================
+   8. ELEMENTOS FUERA DE PANTALLA
+   ============================================ */
+
+/* Ocultar completamente elementos no visibles */
+.hidden,
+[hidden],
+.invisible {
+    display: none !important;
+    content-visibility: hidden !important;
+}
+
+/* El Oráculo - siempre oculto para rendimiento */
+#oracle-container {
+    display: none !important;
+}
+
+/* ============================================
+   9. SIMPLIFICAR PSEUDO-ELEMENTOS
+   ============================================ */
+
+/* Eliminar pseudo-elementos decorativos costosos */
+.winner-card::before,
+.winner-card::after,
+.oro-card::before,
+.oro-card::after,
+.season-card::before,
+.season-card::after,
+.holo-effect::before,
+.holo-effect::after {
+    display: none !important;
+    content: none !important;
+}
+
+/* ============================================
+   10. POSITION STICKY DESACTIVADO
+   ============================================ */
+
+/* Sticky puede causar re-layouts durante scroll */
+.bids-continue-wrapper {
+    position: relative !important;
+}
+
+/* ============================================
+   11. GPU HINTS MÍNIMOS
+   ============================================ */
+
+/* SOLO elementos que realmente necesitan GPU */
+/* will-change usa memoria GPU - usar con cuidado */
+.game-table-avatar,
+.bid-number-btn:active,
+.bids-continue-btn:active {
+    will-change: transform;
+}
+
+/* Limpiar will-change cuando no se necesita */
+*:not(:active):not(:hover) {
+    will-change: auto !important;
+}
+
+/* ============================================
+   12. FORZAR RENDIMIENTO EN MÓVILES
+   ============================================ */
+
+@media (max-width: 768px) {
+    /* En móviles, ser aún más agresivo */
+    * {
+        box-shadow: none !important;
+        text-shadow: none !important;
+        filter: none !important;
+    }
+    
+    .glass-panel,
+    .btn-primary,
+    .bids-continue-btn {
+        box-shadow: 0 1px 3px rgba(0, 0, 0, 0.2) !important;
+    }
+}
+
+/* ============================================
+   13. PREFERS-REDUCED-MOTION
+   ============================================ */
+
+@media (prefers-reduced-motion: reduce) {
+    * {
+        animation: none !important;
+        transition: none !important;
+    }
+}
+
+/* ============================================
+   14. DURANTE SCROLL ACTIVO
+   ============================================ */
+
+/* Clase añadida por JS durante scroll */
+html.is-scrolling * {
+    pointer-events: none !important;
+    animation-play-state: paused !important;
+    transition: none !important;
+}
+
+html.is-scrolling .bids-continue-btn,
+html.is-scrolling .bid-number-btn {
+    pointer-events: auto !important;
+}
+
+
+
